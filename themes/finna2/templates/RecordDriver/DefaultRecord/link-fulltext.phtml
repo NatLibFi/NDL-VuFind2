@@ -3,6 +3,7 @@
   $linkId = uniqid('fulltext_link_');
   $linkDescription = trim($this->desc);
   $icon = $this->icon ?? 'external-link';
+  $linkIcon = $externalIconMap[$linkDescription] ?? $icon;
   $isDownloadLink = in_array($this->linkType, ['download', 'proxy-link']);
   $displaySource = $this->displaySource ?? false;
   $source = $this->source ?? '';
@@ -20,7 +21,7 @@
     ];
   } else {
     $aAttrs = [
-      'class' => 'fulltext',
+      'class' => 'fulltext' . ($linkIcon ? ' icon-link' : ''),
       'href' => $this->proxyUrl($this->url),
       'target' => '_blank',
     ];
@@ -43,7 +44,7 @@
   $link .= '<a' . $this->htmlAttributes($aAttrs) . '>';
 
   // Add an icon to the link
-  if ($linkIcon = $externalIconMap[$linkDescription] ?? $icon) {
+  if ($linkIcon) {
     $link .= $this->icon($linkIcon, 'icon-link__icon') . ' ';
   }
 
