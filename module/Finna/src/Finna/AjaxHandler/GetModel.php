@@ -142,7 +142,7 @@ class GetModel extends \VuFind\AjaxHandler\AbstractBase implements \VuFindHttp\H
         $file = $this->fileLoader->getFile($url, $fileName, 'Models', 'public');
         if (!empty($file['result'])) {
             // Point url to public cache so viewer has access to it
-            $url = ($this->urlHelper)('home') . 'cache/' . $fileName;
+            $url = ($this->urlHelper)('home') . 'cache/' . urlencode($fileName);
             return $this->formatResponse(compact('url'));
         } else {
             return $this->formatResponse(
