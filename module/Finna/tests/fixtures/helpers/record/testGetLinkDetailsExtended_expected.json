@@ -426,5 +426,49 @@
                 }
             ]
         }
+    },
+    "URL deduplication": {
+        "onlineURLs": {
+            "count": 1,
+            "urls": [
+                {
+                    "url": "http://deduplicated_url.it",
+                    "desc": "Description should not be shown three times",
+                    "source": "test"
+                }
+            ]
+        },
+        "otherURLs": {
+            "count": 1,
+            "urls": [
+                {
+                    "url": "http://not_deduplicated.it",
+                    "desc": "URL is not deduplicated",
+                    "source": "test"
+                }
+            ]
+        },
+        "mergedURLs": {
+            "count": 1,
+            "urls": [
+                {
+                    "url": "http://not_deduplicated_another_one.it",
+                    "desc": "URL is not deduplicated another one",
+                    "source": "test"
+                }
+            ]
+        },
+        "videoURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "audioURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "iiifManifests": {
+            "count": 0,
+            "urls": []
+        }
     }
 }
