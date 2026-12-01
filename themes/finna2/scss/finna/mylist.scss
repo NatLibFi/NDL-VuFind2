@@ -264,6 +264,8 @@
       #add-to-list {
         text-align: left;
         box-shadow: none;
+        padding-right: 1rem;
+        font-weight: 600;
       }
     }
   }
@@ -287,6 +289,12 @@
 @include media-breakpoint-down(sm) {
   .bulk-action-buttons-row {
     @include clearfix;
+  }
+}
+
+form[name=bulkDelete] {
+  input[type=submit] {
+    @extend .btn-danger;
   }
 }
 

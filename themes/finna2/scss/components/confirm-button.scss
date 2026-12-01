@@ -1,3 +1,4 @@
+// confirm-button component
 .vc-confirm-button.btn-group {
   position: relative;
   display: inline-block;
@@ -19,5 +20,37 @@
         }
       }
     }
+  }
+}
+
+// finna-confirm-button component
+.finna-confirm-dropdown {
+  max-width: 300px;
+  padding: 1rem;
+  .confirm-buttons {
+    display: flex;
+    padding: 0.7em;
+    border-bottom: none;
+    a {
+      min-width: 80px;
+      margin-right: 0.7em;
+      text-align: center;
+      white-space: nowrap;
+      &:not(.btn-danger) {
+        color: $btn-primary-color;
+        background: $btn-primary-bg;
+      }
+      border-radius: $border-radius-base;
+      &:hover {
+        color: $btn-primary-color;
+        background: darken($btn-primary-bg, 10%);
+      }
+    }
+  }
+  .dropdown-header {
+    color: inherit;
+    font-size: $content-font-size-base;
+    white-space: initial;
+    margin-bottom: 0.5rem;
   }
 }

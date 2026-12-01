@@ -31,12 +31,15 @@
 
   if ($list) {
     $deleteButton = $this->component(
-        'confirm-button',
+        'finna-confirm-button',
         [
           'buttonLink' => $this->url('myresearch-deletelist', [], ['query' => ['listID' => $list->getId()]]),
           'buttonLabel' => 'delete_list',
           'buttonClass' => 'btn btn-sm btn-danger btn-delete-list',
           'confirmLink' => $this->url('myresearch-deletelist', [], ['query' => ['listID' => $list->getId(), 'confirm' => 1]]),
+          'confirmLabelHtml' => $this->transEsc('delete_list'),
+          'confirmClass'=> 'btn-danger',
+          'cancelLabelHtml' => $this->transEsc('confirm_dialog_cancel'),
           'header' => 'confirm_delete_list_text',
         ]
     );
@@ -132,17 +135,17 @@
       <?=$this->component('finna-page-title-with-tip', ['class' => 'list-title no-edit', 'title' => $this->translate('default_list_title'), 'headTitle' => $this->translate('saved_items')])?>
     <?php endif; ?>
     <?=$this->component('finna-addition-template', ['template' => 'myresearch-favorites'])?>
-    <div class="mylist-header">
-      <?php if ($recordTotal > 0): ?>
+    <?php if ($recordTotal > 0): ?>
+      <div class="delete-list-wrapper">
+        <?php if ($list): ?>
+          <?=$deleteButton ?>
+        <?php endif; ?>
+      </div>
+      <div class="mylist-header">
         <div class="mylist-controls search-controls myresearch-mylist">
           <div class="pagination-delete-wrapper">
             <div class="pagination-container">
               <?=$this->paginationControl($this->results->getPaginator(), 'Sliding', 'search/pagination_simple.phtml', ['results' => $this->results])?>
-            </div>
-            <div class="delete-list-wrapper">
-              <?php if ($list): ?>
-                <?=$deleteButton ?>
-              <?php endif; ?>
             </div>
           </div>
           <div class="control-container hidden-print">
@@ -167,7 +170,8 @@
             <?=$this->record($current)->getListEntry($list, $user, $this->results->getStartRecord() + $i)?>
           <?php endforeach; ?>
         </form>
-      <?php else: ?>
+      </div>
+    <?php else: ?>
         <div class="useraccount-header">
           <h3><?=$this->transEsc('You do not have any saved resources')?></h3>
         </div>
@@ -175,7 +179,6 @@
           <?=$deleteButton ?>
         <?php endif; ?>
       <?php endif; ?>
-    </div>
     <?php if ($recordTotal > 0): ?>
       <div>
         <div class="text-center">
