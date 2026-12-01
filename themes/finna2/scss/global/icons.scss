@@ -110,6 +110,9 @@ table .iconlabel {
 .iconlabel[class*="format-feed-journalenewspaper"]:before {
     content: "\e60d";
 }
+.iconlabel[class*="format-0place"]:before {
+	@extend .fa, .fa-location-dot;
+}
 .iconlabel[class*="format-1place"]:before,
 .iconlabel[class*="format-feed-place"]:before {
     content: "\e901";
@@ -227,6 +230,10 @@ table .iconlabel {
 .iconlabel[class*="format-2gamevideogame"]:before,
 .iconlabel[class*="format-feed-gamevideogame"]:before {
 	@extend .fa, .fa-gamepad;
+}
+.iconlabel[class*="format-1gamejigsawpuzzle"]:before,
+.iconlabel[class*="format-feed-gamejigsawpuzzle"]:before {
+	@extend .fa, .fa-puzzle-piece;
 }
 .iconlabel.full-text-available:before {
     content: "\e96e";
@@ -566,13 +573,27 @@ table .iconlabel {
 .icon-link {
   display: inline-flex;
   gap: 0.25rem;
-  vertical-align: middle;
-}
-.icon-link__icon {
-  flex: none;
-  padding: 0;
-  line-height: inherit;
-  color: inherit;
+  align-items: baseline;
+  text-decoration: none;
+  &__icon {
+    flex: none;
+    padding: 0;
+    line-height: inherit;
+    color: inherit;
+    text-decoration: none;
+  }
+  &__label {
+    text-decoration: $link-decoration;
+  }
+  &:hover {
+    text-decoration: none;
+    .icon-link__icon {
+      text-decoration: none;
+    }
+    .icon-link__label {
+      text-decoration: $link-hover-decoration;
+    }
+  }
 }
 
 /* Unicode Icons */

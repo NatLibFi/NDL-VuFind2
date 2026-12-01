@@ -1636,9 +1636,7 @@ class Record extends \VuFind\View\Helper\Root\Record
                 $isEmbeddedVideo
                     = $recordLinker->getEmbeddedVideo($url['url']) === 'data-embed-iframe';
 
-                if (($url['linkType'] ?? '') === 'download') {
-                    $resultKey = 'onlineURLs';
-                } else if (($url['embed'] ?? '') === 'video' || !empty($url['videoSources']) || $isEmbeddedVideo) {
+                if (($url['embed'] ?? '') === 'video' || !empty($url['videoSources']) || $isEmbeddedVideo) {
                     $resultKey = 'videoURLs';
                 } elseif (($url['embed'] ?? '') === 'audio') {
                     $resultKey = 'audioURLs';

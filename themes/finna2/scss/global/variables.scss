@@ -111,6 +111,17 @@ $filterContent-text-color: $text-color !default;
 $finna-searchtools-background: $gray-light !default;
 $finna-searchtools-color: $body-bg !default;
 
+//== ShortcutBar
+$finna-shortcut-bar-link-padding: $btn-padding-y $btn-padding-x !default;
+$finna-shortcut-bar-link-text-decoration: none !default;
+$finna-shortcut-bar-link-text-decoration-hover: none !default;
+$finna-shortcut-bar-link-background: $action-link-color !default;
+$finna-shortcut-bar-link-background-hover: $dark !default;
+$finna-shortcut-bar-link-color: color.mix($finna-shortcut-bar-link-background, contrast($finna-shortcut-bar-link-background), 5%) !default;
+$finna-shortcut-bar-link-hover-color: color.mix($finna-shortcut-bar-link-background-hover, contrast($finna-shortcut-bar-link-background-hover), 5%) !default;
+$finna-shortcut-bar-link-border-radius: 1rem !default;
+$finna-shortcut-bar-background: $body-bg !default;
+
 //== Browsebar
 $finna-browsebar-background: $primary !default;
 $finna-browsebar-highlight-background: color.adjust($finna-browsebar-background, $lightness: -10% /*, $space: hsl*/) !default;
@@ -160,6 +171,12 @@ $list-feed-padding: 10px !default;
 $list-feed-header-background: none !default;
 $list-feed-header-padding: none !default;
 $list-feed-header-color: $gray !default;
+
+//== Linkbox feed style
+$linkbox-feed-background: $gray-ultralight !default;
+$linkbox-feed-border: none !default;
+$linkbox-feed-border-radius: 0px !default;
+$linkbox-feed-color: $text-color !default;
 
 //== Myresearch custom styles
 $myresearch-header-background:  $body-bg !default;

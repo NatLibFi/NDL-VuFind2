@@ -1,11 +1,16 @@
 
 header {
   position: relative;
-  z-index: $zindex-header;
   box-shadow : 0 1px 0 1px rgba(0, 0, 0, 0.1);
+  nav {
+    z-index: $zindex-header;
+  }
 }
 
 .finna-navbar {
+  .navbar-header {
+    max-width: 150px;
+  }
   .nav-item > .nav-link {
     display: flex;
     align-items: center;

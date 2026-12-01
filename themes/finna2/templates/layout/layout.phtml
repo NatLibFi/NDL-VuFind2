@@ -161,10 +161,12 @@
         $contentElementId = 'main';
         if (!empty($this->layout()->finnaUserAccountHeading)) {
           $contentElementId = 'useraccount-content-heading';
+        } elseif ($isLandingPage) {
+          $contentElementId = 'content';
+        } elseif ((!empty($this->layout()->finnaSkipLinkTarget))) {
+          $contentElementId = $this->layout()->finnaSkipLinkTarget;
         } elseif (!empty($this->layout()->finnaMainHeader)) {
           $contentElementId = 'content-heading';
-        } elseif (!empty($this->layout()->finnaMainTabs)) {
-          $contentElementId = 'content-main-tabs';
         }
       ?>
       <a class="skip-link" href="#<?=$contentElementId?>"><?=$this->transEsc('Skip to content') // skip to content ?></a>
@@ -200,7 +202,7 @@
       </nav>
     </header>
     <?php if ($isLandingPage && $template = $this->content()->findTemplateForLng('content/Additions/frontpage-header-post')): ?>
-      <section class="container">
+      <section class="container header-post">
         <?=$this->render($template)?>
       </section>
     <?php endif; ?>
@@ -232,29 +234,35 @@
               <?=$this->render('search/logosection.phtml') ?>
             </div>
           <?php endif; ?>
-        <?php if (isset($this->layout()->introduction) && $this->resolver('search/introductiontext.phtml')): ?>
-        <div class="introduction">
-          <div class="introduction clearfix">
-            <?=$this->render('search/introductiontext.phtml') ?>
-          </div>
-        </div>
-        <?php endif; ?>
+          <?php if (isset($this->layout()->introduction) && $this->resolver('search/introductiontext.phtml')): ?>
+            <div class="introduction">
+              <div class="introduction clearfix">
+                <?=$this->render('search/introductiontext.phtml') ?>
+              </div>
+            </div>
+          <?php endif; ?>
 
-        <?php if (!empty($this->layout()->searchbox)): ?>
+          <?php if (!empty($this->layout()->searchbox)): ?>
             <?=$this->layout()->searchbox ?>
-        <?php endif; ?>
+          <?php endif; ?>
+        </div>
       </div>
-    </div>
-    <?php if ($isLandingPage && !$this->translationEmpty('search_bg_image_info_html')): ?>
+      <?php if ($isLandingPage && !$this->translationEmpty('search_bg_image_info_html')): ?>
         <div aria-hidden="true" class="search-bg-image-info">
           <div class="search-bg-image-info-content">
             <?=$this->translate('search_bg_image_info_html')?>
           </div>
         </div>
-    <?php endif; ?>
-    <?php if ($isLandingPage && $template = $this->content()->findTemplateForLng('search/home/browsebar')): ?>
-      <?=$this->render($template)?>
-    <?php endif; ?>
+      <?php endif; ?>
+      <?php if ($isLandingPage && ($template = $this->content()->findTemplateForLng('content/Additions/frontpage-searchContent-post'))): ?>
+        <?= $this->render($template) ?>
+      <?php endif; ?>
+      <?php if ($isLandingPage && $template = $this->content()->findTemplateForLng('search/home/browsebar')): ?>
+        <?=$this->render($template)?>
+      <?php endif; ?>
+      <?php if ($template = $this->content()->findTemplateForLng('content/Additions/searchContent-post')): ?>
+        <?=$this->render($template)?>
+      <?php endif; ?>
     </section>
     <?=$this->breadcrumbs()->render(); ?>
     <?php $finnaFilters = ''; ?>

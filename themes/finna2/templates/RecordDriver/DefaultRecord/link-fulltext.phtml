@@ -1,13 +1,17 @@
 <!-- START of: finna - RecordDriver/DefaultRecord/link-fulltext.phtml -->
 <?php
-  $linkId = uniqid('fulltext_link_');
-  $linkDescription = trim($this->desc);
-  $icon = $this->icon ?? 'external-icon';
-
   $externalIconMap = [
     'Database Guide' => 'database-info',
     'Database Interface' => 'database-browse',
   ];
+
+  $linkId = uniqid('fulltext_link_');
+  $linkDescription = trim($this->desc);
+  $icon = $this->icon ?? 'external-link';
+  $linkIcon = $externalIconMap[$linkDescription] ?? $icon;
+  $isDownloadLink = in_array($this->linkType, ['download', 'proxy-link']);
+  $displaySource = $this->displaySource ?? false;
+  $source = $this->source ?? '';
 
   // Build the link into a variable to avoid extra whitespaces
   if ($this->linkType === 'proxy-link') {
@@ -17,35 +21,58 @@
     ];
   } else {
     $aAttrs = [
-      'class' => 'fulltext',
+      'class' => 'fulltext' . ($linkIcon ? ' icon-link' : ''),
       'href' => $this->proxyUrl($this->url),
       'target' => '_blank',
-      'aria-label' => $this->translate('external_online_link'),
     ];
   }
-  if (in_array($this->linkType, ['download', 'proxy-link'])) {
+
+  // Handle
+  if ($isDownloadLink) {
     $aAttrs['download'] = '';
-    $icon = 'download';
+    if (!$linkDescription || $linkDescription === $this->url) {
+      $linkDescription = $this->translate('Download the file');
+    } else {
+      $aAttrs['aria-label'] = $this->translate('Download the file') . ' ' . $linkDescription;
+    }
   }
 
   // Start the link with wrapping div
-  $link = '<div class="fulltextField"><a ' . $this->htmlAttributes($aAttrs) . '>';
-  if ($linkIcon = $externalIconMap[$linkDescription] ?? $icon) {
-    $link .= $this->icon($linkIcon) . ' ';
+  $link = '<div class="fulltextField">';
+
+  // Create the actual link element
+  $link .= '<a' . $this->htmlAttributes($aAttrs) . '>';
+
+  // Add an icon to the link
+  if ($linkIcon) {
+    $link .= $this->icon($linkIcon, 'icon-link__icon') . ' ';
   }
 
-  $link .= $this->transEsc('default::link_' . $linkDescription, null, $linkDescription) . '</a>';
-  if ($source = $this->source ?? '') {
+  // Create a label for the link
+  $link .= '<span class="icon-link__label">' . $this->transEscWithPrefix('default::link_', $linkDescription) . '</span>';
+
+  // Add visually hidden label for screen readers
+  if (!$isDownloadLink) {
+    $link .= '<span class="visually-hidden"> ' . $this->transEsc('external_online_link') . '</span>';
+  }
+
+  // Close the link element
+  $link .= '</a>';
+
+  // Add the additional information after the link:
+  if ($displaySource && $source) {
     $sourceDesc = is_array($source)
       ? $this->transEsc('Multiple Organisations')
-      : $this->transEsc('default::source_' . $source, null, $source);
+      : $this->transEscWithPrefix('default::source_', $source);
     $link .= ' (<span class="online-source">' . $sourceDesc . '</span>)';
   }
+
   if ($linkNote = $this->note ?? '') {
     $link .= ' <span class="url-public-note">' . $this->escapeHtml($linkNote) . '</span>';
   }
+
   if ($linkPart = $this->part ?? '') {
-    $link .= ' <span class="coverage">' . $this->transEsc('default::link_' . $linkPart, null, $linkPart) . '</span>';
+    $link .= ' <span class="coverage">' . $this->transEscWithPrefix('default::link_', $linkPart) . '</span>';
   }
 
   $format = $this->format ?? '';

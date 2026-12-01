@@ -1,7 +1,7 @@
 ;; Mandatory settings:
 
 ; active = [0|1]
-; type = "[list|carousel|carousel-vertical|grid|slider]"
+; type = "[list|carousel|carousel-vertical|grid|slider|linkbox]"
 
 ; url[language code|*] = "<url>" Feed URL, for example:
 ;    Absolute URL: http://blogs.helsinki.fi/scriptaselecta/feed/
@@ -42,6 +42,10 @@
 
 ; When the item is clicked show content:encoded tag in a modal or on a content page.
 ; linkTo = "content-page|modal"
+
+; Select specific elements from content:encoded using an XPath expression.
+; Selected elements will be available in the template as keyed values under 'element'.
+; selectHtmlContent[lead] = "//div[@class='lead']"
 
 ; Filters for searching item content:encoded tag contents using regular expressions
 ; (htmlContentSearch) and replacing matches with strings (htmlContentReplace).
@@ -85,7 +89,12 @@
 ;; Optional list settings:
 
 ; moreLink = [0|1] Display a "more" link.
+; moreLinkText = "<translation-key>" The text shown on the displayed "more" link. Defaults to "more_ellipsis".
 ; dateFormat = "<format>" Item date format ("j.n." by default, see: http://php.net/manual/en/function.date.php).
+; display = "featured" First feed item is shown next to the rest of feed items as a featured item. Not applied by default.
+; linkIcon = "<icon-alias>" The icon shown after linkText and moreLink. Not displayed by default.
+; useDescription = [0|1] Whether to display the feed's 'description' field, if available, instead of 'text'. Default is 0 (false).
+; displayFullDate = [0|1] When display is not 'featured', whether to display the feed's date field with text 'Published' under the title. Default is 0 (false).
 
 ;; Optional carousel settings:
 
@@ -102,6 +111,12 @@
 ; backgroundColor = "#f7f7f7" Background colour of the slider (default none).
 ; stackedHeight = [pixels] The height of the slider when it uses the stacked (vertical) layout, e.g. on mobile device (sets regular height value by default).
 ; imagePlacement = [left|right] The side of which the image is on the slider when it uses the horizontal layout (default left).
+
+;; Optional linkbox settings:
+
+; moreLink = [0|1] Display a "more" link.
+; moreLinkText = "<translation-key>" The text shown on the displayed "more" link. Defaults to "more_ellipsis".
+; linkIcon = "<icon-alias>" The icon shown after linkText and moreLink. Not displayed by default.
 
 ; Number of visible items in the carousel
 

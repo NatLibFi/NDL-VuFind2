@@ -28,6 +28,7 @@
  * @author   Kalle Pyykkönen <kalle.pyykkonen@helsinki.fi>
  * @author   Juha Luoma <juha.luoma@helsinki.fi>
  * @author   Tuure Ilmarinen <tuure.ilmarinen@helsinki.fi>
+ * @author   Minna Rönkä <minna.ronka@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     http://vufind.org   Main Site
  */
@@ -37,7 +38,6 @@ namespace Finna\Controller;
 use Finna\Db\Entity\UserEntityInterface;
 use Finna\Db\Entity\UserResourceEntityInterface;
 use Finna\Db\Service\FinnaFeedbackServiceInterface;
-use Finna\Db\Service\UserListService as FinnaUserListService;
 use Finna\Db\Service\UserListServiceInterface;
 use Finna\Db\Service\UserResourceService;
 use Finna\Db\Service\UserServiceInterface;
@@ -68,6 +68,7 @@ use function strlen;
  * @author   Konsta Raunio <konsta.raunio@helsinki.fi>
  * @author   Kalle Pyykkönen <kalle.pyykkonen@helsinki.fi>
  * @author   Juha Luoma <juha.luoma@helsinki.fi>
+ * @author   Minna Rönkä <minna.ronka@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     http://vufind.org   Main Site
  */
@@ -299,32 +300,6 @@ class MyResearchController extends \VuFind\Controller\MyResearchController
         $displayItemBarcode
             = !empty($config->Catalog->display_checked_out_item_barcode);
 
-        // Display renewal information
-        $renewedCount = 0;
-        $renewErrorCount = 0;
-        foreach ($renewResult as $renew) {
-            if ($renew['success']) {
-                $renewedCount++;
-            } else {
-                $renewErrorCount++;
-            }
-        }
-        if ($renewedCount > 0) {
-            $msg = $this->translate(
-                'renew_ok',
-                ['%%count%%' => $renewedCount,
-                '%%transactionscount%%' => $result['count']]
-            );
-            $this->flashMessenger()->addInfoMessage($msg);
-        }
-        if ($renewErrorCount > 0) {
-            $msg = $this->translate(
-                'renew_failed',
-                ['%%count%%' => $renewErrorCount]
-            );
-            $this->flashMessenger()->addErrorMessage($msg);
-        }
-
         $params = $pageOptions['ilsParams'];
         $ilsPaging = $pageOptions['ilsPaging'];
         $view = $this->createViewModel(
@@ -392,8 +367,7 @@ class MyResearchController extends \VuFind\Controller\MyResearchController
             }
 
             $listId = (int)$this->params()->fromPost('list');
-            $favorites = $this->serviceLocator
-                ->get(\VuFind\Favorites\FavoritesService::class);
+            $favoritesService = $this->serviceLocator->get(\Finna\Favorites\FavoritesService::class);
 
             $recordLoader = $this->serviceLocator->get(\VuFind\Record\Loader::class);
             $userResourceService = $this->getDbService(UserResourceService::class);
@@ -498,7 +472,7 @@ class MyResearchController extends \VuFind\Controller\MyResearchController
                             . implode("\n$notesSeparator", $notesBlocks);
                     }
 
-                    $saveResult = $favorites->save(
+                    $saveResult = $favoritesService->saveRecordToFavorites(
                         [
                             'list' => $listId,
                             'notes' => $allNotes,
@@ -545,25 +519,25 @@ class MyResearchController extends \VuFind\Controller\MyResearchController
         $view = parent::editlistAction();
         // If the user is in the process of saving a public list, send them back
         // to the save screen
+        $saveListId = $this->params()->fromQuery('saveListId');
         if ($view instanceof \Laminas\Http\PhpEnvironment\Response) {
-            if (
-                $this->formWasSubmitted()
-                && ($listId = $this->params()->fromQuery('saveListId'))
-            ) {
-                $saveUrl = $this->url()->fromRoute('list-save', ['id' => $listId]);
+            if ($this->formWasSubmitted() && $saveListId) {
+                $saveUrl = $this->url()->fromRoute('list-save', ['id' => $saveListId]);
                 return $this->redirect()->toUrl($saveUrl);
             }
+        } elseif ($saveListId) {
+            $view->action = $this->url()->fromRoute('editList', options: ['query' => ['saveListId' => $saveListId]]);
         }
         // If the user is in the process of saving historic loans, send them back
         // to the save screen
+        $saveHistoricLoans = $this->params()->fromQuery('saveHistoricLoans');
         if ($view instanceof \Laminas\Http\PhpEnvironment\Response) {
-            if (
-                $this->formWasSubmitted()
-                && ($this->params()->fromQuery('saveHistoricLoans'))
-            ) {
+            if ($this->formWasSubmitted() && $saveHistoricLoans) {
                 $saveUrl = $this->url()->fromRoute('myresearch-savehistoricloans');
                 return $this->redirect()->toUrl($saveUrl);
             }
+        } elseif ($saveHistoricLoans) {
+            $view->action = $this->url()->fromRoute('editList', options: ['query' => ['saveHistoricLoans' => 1]]);
         }
         return $view;
     }
@@ -644,13 +618,12 @@ class MyResearchController extends \VuFind\Controller\MyResearchController
                 $this->params()->fromPost('orderedList'),
                 true
             );
-            $userListService = $this->getDbService(UserListServiceInterface::class);
-            assert($userListService instanceof FinnaUserListService);
+            $favoritesService = $this->serviceLocator->get(\Finna\Favorites\FavoritesService::class);
             $listID = $this->params()->fromPost('list_id');
             if (empty($listID) || empty($orderedList)) {
                 $this->flashMessenger()->addErrorMessage('An error has occurred');
             } else {
-                $userListService->saveCustomFavoriteOrder($user, $listID, $orderedList);
+                $favoritesService->saveCustomFavoriteOrder($user, $listID, $orderedList);
                 $this->flashMessenger()->addSuccessMessage('list_order_saved');
             }
             if ($this->inLightbox()) {
@@ -716,7 +689,8 @@ class MyResearchController extends \VuFind\Controller\MyResearchController
             if (!$csrf->isValid($this->getRequest()->getPost()->get('csrf'))) {
                 throw new \VuFind\Exception\BadRequest('error_inconsistent_parameters');
             }
-            $showSuccess = $showError = false;
+            $showSuccess = false;
+            $showError = [];
 
             // Update email
             $validator = new \Laminas\Validator\EmailAddress();
@@ -736,7 +710,7 @@ class MyResearchController extends \VuFind\Controller\MyResearchController
                 }
                 $showSuccess = true;
             } else {
-                $showError = true;
+                $showError[] = 'Email address is invalid';
             }
 
             assert($user instanceof UserEntityInterface);
@@ -747,7 +721,7 @@ class MyResearchController extends \VuFind\Controller\MyResearchController
                 $userService->persistEntity($user);
                 $showSuccess = true;
             } elseif (!$nicknameValid) {
-                $showError = true;
+                $showError[] = 'profile_update_failed';
             } elseif ($nicknameAvailable) {
                 $user->setFinnaNickname($values->finna_nickname);
                 $userService->persistEntity($user);
@@ -755,12 +729,12 @@ class MyResearchController extends \VuFind\Controller\MyResearchController
             } elseif ($user->getFinnaNickname() === $values->finna_nickname) {
                 $showSuccess = true;
             } else {
-                $showSuccess = $showError = false;
-                $this->flashMessenger()->addErrorMessage('profile_update_nickname_taken');
+                $showError[] = 'profile_update_nickname_taken';
             }
-            if ($showError) {
-                $this->flashMessenger()->addErrorMessage('profile_update_failed');
-            } elseif ($showSuccess) {
+            foreach ($showError as $errorMessage) {
+                $this->flashMessenger()->addErrorMessage($errorMessage);
+            }
+            if (!$showError && $showSuccess) {
                 $this->flashMessenger()->addSuccessMessage('profile_update');
             }
 
@@ -1136,12 +1110,11 @@ class MyResearchController extends \VuFind\Controller\MyResearchController
             && $this->params()->fromPost('opcode') == 'save_order'
         ) {
             $orderedList = $this->params()->fromPost('orderedList');
-            $userListService = $this->getDbService(\VuFind\Db\Service\UserListServiceInterface::class);
-            assert($userListService instanceof UserListServiceInterface);
+            $favoritesService = $this->serviceLocator->get(\Finna\Favorites\FavoritesService::class);
             if (
                 empty($listID)
                 || empty($orderedList)
-                || !$userListService->saveCustomFavoriteOrder($user, $listID, $orderedList)
+                || !$favoritesService->saveCustomFavoriteOrder($user, $listID, $orderedList)
             ) {
                 $this->flashMessenger()->addErrorMessage('An error has occurred');
             }
@@ -1403,18 +1376,21 @@ class MyResearchController extends \VuFind\Controller\MyResearchController
         $catalog = $this->getILS();
 
         $success = true;
-        if (isset($values->profile_email)) {
+        // Update email
+        if (
+            isset($values->profile_email)
+            && $catalog->checkFunction('updateEmail', compact('patron'))
+        ) {
             $validator = new \Laminas\Validator\EmailAddress();
-            if (
-                $validator->isValid($values->profile_email)
-                && $catalog->checkFunction('updateEmail', compact('patron'))
-            ) {
-                // Update email
+            if ($validator->isValid($values->profile_email)) {
                 $result = $catalog->updateEmail($patron, $values->profile_email);
                 if (!$result['success']) {
                     $this->flashMessenger()->addErrorMessage($result['status']);
                     $success = false;
                 }
+            } else {
+                $this->flashMessenger()->addErrorMessage('Email address is invalid');
+                $success = false;
             }
         }
         // Update phone

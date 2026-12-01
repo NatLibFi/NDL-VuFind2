@@ -123,6 +123,17 @@ trait FeedTrait
             $feed['visualItems'] = $config->visualItems;
         }
 
+        if ($type === 'list' || 'linkbox') {
+            $feed['moreLinkText'] = $config->moreLinkText;
+            $feed['linkIcon'] = $config->linkIcon;
+        }
+
+        if ($type === 'list') {
+            $feed['useDescription'] = $config->useDescription ?? false;
+            $feed['display'] = $config->display ?? '';
+            $feed['displayFullDate'] = $config->displayFullDate ?? false;
+        }
+
         $isCarouselStyle = str_contains($type, 'carousel') || $type === 'slider';
         $template = $isCarouselStyle ? 'carousel' : $type;
         $html = $viewRenderer->partial("ajax/feed-$template.phtml", $feed);

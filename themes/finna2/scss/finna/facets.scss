@@ -103,7 +103,7 @@
     line-height: $line-height-base;
   }
   // Hide checkbox from facets
-  .icon-link .icon {
+  .icon-link:not(.more-narrow-toggle) .icon {
     display: none;
   }
   .collapse,
@@ -411,7 +411,6 @@
     a {
       float: right;
       font-size: 0.9em;
-      color: $gray-mid-light;
     }
     .facet-info {
       margin: 0 (0.5 * $spacer);
