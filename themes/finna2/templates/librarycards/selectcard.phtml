@@ -20,12 +20,12 @@
             if (strstr($username, '.')) {
               [$target, $username] = explode('.', $username, 2);
             }
-            $display = $this->escapeHtml($card->getCardName() ?: $username);
+            $display = $card->getCardName() ?: $username;
             if ($display == "$target.$username") {
               $display = $username;
             }
             if ($target && $targetCount > 1) {
-              $display .= ' (' . $this->transEsc("source_$target", null, $target) . ')';
+              $display .= ' (' . $this->translate("source_$target", null, $target) . ')';
             }
           ?>
           <?php $selectedCard = (!isset($this->displaySelected) || $this->displaySelected) && (strcasecmp($card->getCatUsername(), $this->user->getCatUsername() ?? '') === 0); ?>
@@ -34,10 +34,10 @@
             <div class="card-links">
               <?php if (!$singleCard): ?>
                 <a aria-describedby="select-card-label-dropdown" href="<?=$this->url('librarycards-selectcard')?>?cardID=<?=$this->escapeHtmlAttr($card->getId())?>" data-clear-account-cache>
-                  <?=$selectedCard ? '<span class="visually-hidden">(' . $this->transEsc('selected') . ')</span> ' : '' ?><span class="card-name"><?=$display?></span>
+                  <?=$selectedCard ? '<span class="visually-hidden">(' . $this->transEsc('selected') . ')</span> ' : '' ?><span class="card-name"><?=$this->escapeHtml($display)?></span>
                 </a>
               <?php else: ?>
-                <span class="card-name"><?=$display?></span>
+                <span class="card-name"><?=$this->escapeHtml($display)?></span>
               <?php endif; ?>
               <div class="barcode-container">
                 <a href="<?=$this->url('librarycards-displaybarcode', ['id' => $card->getId()])?>">
@@ -67,20 +67,20 @@
                 if (strstr($username, '.')) {
                   [$target, $username] = explode('.', $username, 2);
                 }
-                $display = $this->escapeHtml($card->getCardName() ?: $username);
+                $display = $card->getCardName() ?: $username;
                 if ($display == "$target.$username") {
                   $display = $username;
                 }
                 if ($target && $targetCount > 1) {
-                  $display .= ' (' . $this->transEsc("source_$target", null, $target) . ')';
+                  $display .= ' (' . $this->translate("source_$target", null, $target) . ')';
                 }
               }
             }
             if (null === $display) {
-              $display = $this->transEsc('Select');
+              $display = $this->translate('Select');
             }
           ?>
-          <a href="#" class="dropdown-toggle" aria-describedby="select-card-label-maincontent" aria-expanded="false" data-bs-toggle="dropdown"><span><?=$display ?></span> <?=$this->icon('dropdown-open') ?></a>
+          <a href="#" class="dropdown-toggle" aria-describedby="select-card-label-maincontent" aria-expanded="false" data-bs-toggle="dropdown"><span><?=$this->escapeHtml($display) ?></span> <?=$this->icon('dropdown-open') ?></a>
           <ul class="dropdown-menu library_card" role="menu">
           <?php foreach ($cards as $card): ?>
             <?php
@@ -89,16 +89,16 @@
               if (strstr($username, '.')) {
                 [$target, $username] = explode('.', $username, 2);
               }
-              $display = $this->transEsc($card->getCardName() ?: $username);
+              $display = $card->getCardName() ?: $username;
               if ($display == "$target.$username") {
                 $display = $username;
               }
               if ($target && $targetCount > 1) {
-                $display .= ' (' . $this->transEsc("source_$target", null, $target) . ')';
+                $display .= ' (' . $this->translate("source_$target", null, $target) . ')';
               }
             ?>
             <li>
-              <a class="dropdown-item" aria-describedby="select-card-label-maincontent" role="menuitem" href="<?=$this->url('librarycards-selectcard')?>?cardID=<?=$this->escapeHtmlAttr($card->getId());?>" data-clear-account-cache><?=$display ?></a>
+              <a class="dropdown-item" aria-describedby="select-card-label-maincontent" role="menuitem" href="<?=$this->url('librarycards-selectcard')?>?cardID=<?=$this->escapeHtmlAttr($card->getId());?>" data-clear-account-cache><?=$this->escapeHtml($display) ?></a>
             </li>
         <?php endforeach; ?>
         </ul>
