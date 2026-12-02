@@ -1628,11 +1628,15 @@ class Record extends \VuFind\View\Helper\Root\Record
                 if (is_string($url)) {
                     $url = json_decode($url, true);
                 }
-                if (in_array($url['url'], $renderedURLs)) {
-                    continue;
-                }
-                $renderedURLs[] = $url['url'];
+
                 $url = $this->supplementURL($url, $index);
+                foreach ($renderedURLs as $renderedURL) {
+                    if ($url['url'] === $renderedURL['url'] && $url['desc'] === $renderedURL['desc']) {
+                        continue 2;
+                    }
+                }
+                $renderedURLs[] = ['url' => $url['url'], 'desc' => $url['desc']];
+
                 $isEmbeddedVideo
                     = $recordLinker->getEmbeddedVideo($url['url']) === 'data-embed-iframe';
 

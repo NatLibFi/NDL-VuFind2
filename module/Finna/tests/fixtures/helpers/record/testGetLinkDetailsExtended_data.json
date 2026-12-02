@@ -329,5 +329,42 @@
             "link": "http://link.to.copyright",
             "description": "Very stricted, much wow"
         }
+    },
+    "URL deduplication": {
+        "onlineURLs": [
+            {
+                "url": "http://deduplicated_url.it",
+                "desc": "Description should not be shown three times",
+                "source": "test"
+            }
+        ],
+        "urls": [
+            {
+                "url": "http://deduplicated_url.it",
+                "desc": "Description should not be shown three times",
+                "source": "test"
+            },
+            {
+                "url": "http://not_deduplicated.it",
+                "desc": "URL is not deduplicated",
+                "source": "test"
+            }
+        ],
+        "mergedData": {
+            "urls": [
+                {
+                    "url": "http://deduplicated_url.it",
+                    "desc": "Description should not be shown three times",
+                    "source": "test"
+                },
+                {
+                    "url": "http://not_deduplicated_another_one.it",
+                    "desc": "URL is not deduplicated another one",
+                    "source": "test"
+                }
+            ]
+        },
+        "iiifManifests": [],
+        "accessRestrictions": {}
     }
 }
