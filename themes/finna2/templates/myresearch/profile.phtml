@@ -239,7 +239,7 @@
                       <option value="<?=$this->escapeHtmlAttr($key)?>"<?= ($this->profile['loan_history'] ?? '') == $key ? ' selected="selected"' : '' ?>><?=$this->transEsc($value)?></option>
                     <?php endforeach; ?>
                   </select>
-                  <?php $descriptionText = $this->translate(isset($updateLoanHistory['description'][$this->layout()->userLang]) ? $updateLoanHistory['description'][$this->layout()->userLang] : 'loan_history_description_html'); ?>
+                  <?php $descriptionText = $this->translate($updateLoanHistory['description'][$this->layout()->userLang] ?? 'loan_history_description_html'); ?>
                   <?php if ($descriptionText): ?>
                     <?=$this->component('finna-toggletip', [
                       'icon' => 'help',
