@@ -66,6 +66,17 @@
         height: 28px;
     }
 
+    &.simple {
+        max-height: 200px;
+        .openseadragon-canvas {
+            pointer-events: none !important;
+        }
+        pointer-events: none;
+        .tify-media-buttons.-controls,
+        .tify-header {
+            display: none;
+        }
+    }
 }
 
 
