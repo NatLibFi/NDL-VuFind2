@@ -42,7 +42,7 @@ finna-feed.feed-container {
             margin-bottom: 0px;
             font-size: 1rem;
             font-weight: 400;
-            line-height: 2em;
+            line-height: inherit;
         }
         a .title:hover {
             text-decoration: $link-hover-decoration;
