@@ -30,6 +30,7 @@
 namespace FinnaTest\Controller;
 
 use Finna\Controller\SearchController;
+use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -46,17 +47,15 @@ class SearchControllerTest extends \PHPUnit\Framework\TestCase
     /**
      * Data provider for testDateRangeFieldValues.
      *
-     * @return array
+     * @return Generator
      */
-    public static function dateRangeFieldValuesProvider(): array
+    public static function dateRangeFieldValuesProvider(): Generator
     {
-        return [
-            'both years' => [['from' => '1900', 'to' => '1950'], ['1900', '1950']],
-            'only start year' => [['from' => '1900', 'to' => '*'], ['1900', null]],
-            'only end year' => [['from' => '*', 'to' => '1950'], [null, '1950']],
-            'negative start year' => [['from' => '-500', 'to' => '*'], ['-500', null]],
-            'year zero' => [['from' => '0', 'to' => '100'], ['0', '100']],
-        ];
+        yield 'both years' => [['from' => '1900', 'to' => '1950'], ['1900', '1950']];
+        yield 'only start year' => [['from' => '1900', 'to' => '*'], ['1900', null]];
+        yield 'only end year' => [['from' => '*', 'to' => '1950'], [null, '1950']];
+        yield 'negative start year' => [['from' => '-500', 'to' => '*'], ['-500', null]];
+        yield 'year zero' => [['from' => '0', 'to' => '100'], ['0', '100']];
     }
 
     /**
