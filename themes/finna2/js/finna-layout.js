@@ -211,23 +211,22 @@ finna.layout = (function finnaLayout() {
   }
 
   /**
-   * Move focus to the top of the page on organisation selection page
+   * Move focus to the info after selecting an organisation 
    */
-  function moveFocusToTopOnMapPage() {
+  function moveFocusToInfoOnMapPage() {
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.jump-to-info')) return;
-      const btn = e.target.closest('.jump-to-info');
-      const rect = btn.getBoundingClientRect();
-      const top = Math.max(0, window.scrollY + rect.top);
-      window.scrollTo({ top, behavior: 'auto' });
-      setTimeout(() => {
+      const end = Date.now() + 5000;
+      const iv = setInterval(() => {
         const t = document.getElementById('map-info');
+        if (!t && Date.now() <= end) return;
+        clearInterval(iv);
         if (!t) return;
         t.setAttribute('tabindex', '-1');
-        try { t.scrollIntoView({ behavior: 'auto', block: 'start' }); } catch (err) { void err; }
-        try { t.focus({ preventScroll: true }); } catch (err) { void err; t.focus(); }
+        t.scrollIntoView({ behavior: 'auto', block: 'start' });
+        t.focus({ preventScroll: true });
         setTimeout(() => { if (t.getAttribute('tabindex') === '-1') t.removeAttribute('tabindex'); }, 700);
-      }, 500);
+      }, 50);
     });
   }
 
@@ -1173,7 +1172,7 @@ finna.layout = (function finnaLayout() {
       initHelpTabs();
       initPrintTriggers();
       initSelectAllButtonListeners();
-      moveFocusToTopOnMapPage();
+      moveFocusToInfoOnMapPage();
       initOffcanvas();
       initMobileNavBtnAnimation();
     },

@@ -40,7 +40,7 @@
           <button class="btn btn-default js-location-search-toggle" aria-expanded="false" data-toggle-aria-expanded>
             <?=$this->transEsc('Search for a Service')?> <?=$this->icon('filter-expand', 'search-expand')?><?=$this->icon('filter-collapse', 'search-collapse')?>
           </button>
-          <button class="btn btn-link show-all-button">
+          <button class="btn btn-link js-show-all-button">
             <?=$this->transEsc('organisation_info_page_map_show_all') ?>
           </button>
           <div class="js-location-search">
@@ -126,7 +126,9 @@
 
         // Add to respective categories with IDs
         if ($item['name'] === '') {
-        } elseif ($isOpen && $item['name'] != '') {
+          continue;
+        }
+        if ($isOpen && $item['name'] != '') {
           $openList[] = ['name' => $name, 'id' => $item['id']];
         } elseif ($isMobile && $item['name'] != '') {
           $mobileList[] = ['name' => $name, 'id' => $item['id']];
@@ -134,8 +136,12 @@
           $closedList[] = ['name' => $name, 'id' => $item['id']];
         }
       }
-      ?> <!-- display categorised organisations -->
-      <h3 aria-label="<?=$this->transEsc(1 === $locationCount ? 'organisation_info_navi_service_single' : 'organisation_info_navi_service') ?> <?=$this->transEsc('Total') . ' ' . $locationCount ?>"><?=$this->transEsc(1 === $locationCount ? 'organisation_info_navi_service_single' : 'organisation_info_navi_service') ?></h3> <!-- only aria-label will read this without announcing clickable -->
+      ?> 
+      <!-- display categorised organisations -->
+      <!-- only aria-label will read the following without announcing clickable -->
+      <h3 aria-label="<?=$this->transEsc(1 === $locationCount ? 'organisation_info_navi_service_single' : 'organisation_info_navi_service') ?> <?=$this->transEsc('Total') . ' ' . $locationCount ?>">
+        <?=$this->transEsc(1 === $locationCount ? 'organisation_info_navi_service_single' : 'organisation_info_navi_service') ?>
+      </h3> 
       <?php if ($locationCount > 1): ?>
         <h4><?=$this->transEsc('organisation_info_is_open_now') ?></h4>
         <div class="organisation-info organisation-status-columns">
