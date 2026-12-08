@@ -216,11 +216,15 @@ finna.layout = (function finnaLayout() {
   function moveFocusToTopOnMapPage() {
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.jump-to-info')) return;
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      const btn = e.target.closest('.jump-to-info');
+      const rect = btn.getBoundingClientRect();
+      const top = Math.max(0, window.scrollY + rect.top);
+      window.scrollTo({ top, behavior: 'auto' });
       setTimeout(() => {
         const t = document.getElementById('map-info');
         if (!t) return;
         t.setAttribute('tabindex', '-1');
+        try { t.scrollIntoView({ behavior: 'auto', block: 'start' }); } catch (err) { void err; }
         try { t.focus({ preventScroll: true }); } catch (err) { void err; t.focus(); }
         setTimeout(() => { if (t.getAttribute('tabindex') === '-1') t.removeAttribute('tabindex'); }, 700);
       }, 500);
