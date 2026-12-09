@@ -9,7 +9,7 @@
     $listOpen = $this->active == 'favorites' || substr($this->active, 0, 4) == 'list';
     $activeToLower = strtolower($this->active ?? '');
 
-    //Get the data for vertical menu to show lists on correct site
+    // Get the data for vertical menu to show lists on correct site
     if ($listOpen) {
       $list = $this->results?->getListObject();
       $listParams = [
