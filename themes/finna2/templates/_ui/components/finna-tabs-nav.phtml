@@ -39,10 +39,13 @@
   <ul class="finna-nav-tabs finna-nav nav nav-tabs link-tabs">
   <?php foreach ($items ?? [] as $i => $item): ?>
     <?php
-      $tabId = $item['label'] ?? $i;
+      if (!isset($item['label'])) {
+        $items[$i]['label'] = $item['label'] = $i + 1;
+      }
+      $items[$i]['tabId'] = $tabId = str_replace(' ', '_', $item['label']);
       $__listAttributes = $this->htmlAttributes($item['listAttributes'] ?? []);
       $__listAttributes->add('class', 'nav-item');
-      $__listAttributes->add('id', 'tab-' . $item['label'] ?? $i);
+      $__listAttributes->add('id', 'tab-' . $tabId);
       $__linkAttributes = $this->htmlAttributes($item['linkAttributes'] ?? []);
       $__linkAttributes['href'] = $item['link'] ?? '#';
       $__linkAttributes->add('class', 'nav-link');
@@ -81,11 +84,11 @@
           <a<?= $childLinkAttributes ?>><span><?= $this->transEsc($child['label'] ?? '') ?></span>
           <?php if (isset($child['description'])): ?><span role="note"><?= $this->escapeHtml($child['description']) ?></span><?php endif; ?></a>
         </li>
-        <?php $subTabs[$item['label']][] = ob_get_clean();?>
+        <?php $subTabs[$tabId][] = ob_get_clean();?>
       <?php endforeach; ?>
     <?php endif; ?>
     <li<?= $__listAttributes ?>>
-      <a<?= $__linkAttributes ?>><?= $this->transEsc($item['label'] ?? '') ?></a>
+      <a<?= $__linkAttributes ?>><?= $this->transEsc($item['label']) ?></a>
       <?php if (isset($item['toggletip'])): ?>
         <?= $this->component('finna-toggletip', $item['toggletip']) ?>
       <?php endif; ?>
@@ -93,9 +96,9 @@
   <?php endforeach; ?>
   </ul>
 <?php foreach ($items ?? [] as $i => $item): ?>
-  <?php if (isset($subTabs[$item['label']])): ?> 
-    <ul id="sub-tab-<?= $this->escapeHtmlAttr($item['label'] ?? $i) ?>">
-      <?php foreach ($subTabs[$item['label']] ?? [] as $tab): ?>
+  <?php  if (isset($item['tabId']) && isset($subTabs[$item['tabId']])): ?> 
+    <ul id="sub-tab-<?= $this->escapeHtmlAttr($item['tabId']) ?>">
+      <?php foreach ($subTabs[$item['tabId']] ?? [] as $tab): ?>
         <?= $tab; ?>
       <?php endforeach; ?>
     </ul>
