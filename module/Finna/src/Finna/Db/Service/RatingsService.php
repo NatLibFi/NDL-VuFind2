@@ -147,10 +147,10 @@ class RatingsService extends \VuFind\Db\Service\RatingsService implements Rating
 
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
-        $result = $query->getResult();
+        $result = $query->getSingleResult();
         return [
-            'count' => $result[0]['count'],
-            'rating' => floor($result[0]['rating'] ?? 0) ?? 0,
+            'count' => $result['count'],
+            'rating' => floor($result['rating'] ?? 0) ?? 0,
         ];
     }
 
