@@ -31,7 +31,7 @@
     ?>
     <?php $active = ($list && $list->getId() === $activeId); ?>
     <li role="none" class="favorites-menulist-item">
-      <a role="menuitem" href="<?= $active ? '#' : $this->url('userList', ['id' => $list->getId()])?>?limit=<?=$currentLimit;?>" class="dropdown-item<?=$list && $active ? ' active' : ''?>" aria-current="<?=$active ? 'page' : 'false' ?>">
+      <a role="menuitem" href="<?= $active ? '' : $this->url('userList', ['id' => $list->getId()])?>?limit=<?=$currentLimit;?>" class="dropdown-item<?=$list && $active ? ' active' : ''?>" aria-current="<?=$active ? 'page' : 'false' ?>">
         <div class="favorite-list-holder">
           <div class="float-start favorite-list-title"><?=$this->escapeHtml($list->getTitle())?></div>
           <?php if ($list->isPublic()): ?>
