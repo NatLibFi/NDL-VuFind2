@@ -85,6 +85,7 @@ class ModelViewerClass extends HTMLElement {
     this.cameras = [];
     this.renderers = [];
     this.scenes = [];
+    const self = this;
     this.loadScrips = {
       'js-threejs': 'three.min.js',
       'js-gltfloader': 'GLTFLoader.js',
@@ -115,7 +116,7 @@ class ModelViewerClass extends HTMLElement {
           'transmission', 'bumpScale', 'envMapIntensity'
         ],
         basic: [
-          'uuid', 'name', 'intensity', 'roughness', 'metalness', 'envMapIntensity'
+          'uuid', 'name', 'intensity', 'roughness', 'metalness', 'specular', 'envMapIntensity'
         ]
       },
       allowedSubProperties: [
@@ -282,12 +283,11 @@ class ModelViewerClass extends HTMLElement {
           const exportButton = this.createButton('button export-model', 'export', this.translate('Export .glb'));
           exportButton.addEventListener('click', () => {
             this.menu.removeEventListener('change', this.updateFunction);
-            this.owner.scene.children.forEach((child) => {
-              child.userData.viewerSet = true;
-              if (child.type === 'Mesh') {
-                child.material.userData.envMapIntensity = child.material.envMapIntensity;
-                child.material.userData.normalScale = child.material.normalScale;
-                child.material.userData.depthWrite = child.material.depthWrite;
+            self.scene.traverse((obj) => {
+              if (obj.type === 'Mesh') {
+                obj.material.userData.envMapIntensity = obj.material.envMapIntensity;
+                obj.material.userData.normalScale = obj.material.normalScale;
+                obj.material.userData.depthWrite = obj.material.depthWrite;
               }
             });
             const exporter = new THREE.GLTFExporter();
@@ -689,7 +689,7 @@ class ModelViewerClass extends HTMLElement {
       this.src,
       (obj) => {
         this.initMesh(obj);
-        this.createLights();
+        this.createLights(obj);
         if (typeof this.objectEditor === 'undefined') {
           this.objectEditor = new ObjectEditor(this.root, this.menuOptions);
         } else {
@@ -717,25 +717,48 @@ class ModelViewerClass extends HTMLElement {
     this.meshCount = 0;
     const newBox = new THREE.Box3();
     let cameraPosition;
-    while (loadedObj.scene.children.length > 0) {
-      const child = loadedObj.scene.children[0];
-      if (child.type === 'Object3D') {
-        while (child.children.length > 0) {
-          const subChild = child.children[0];
-          this.scene.add(subChild);
-        }
-        if (child.name === 'camera_stash') {
-          cameraPosition = child.position;
-        }
-        loadedObj.scene.remove(child);
-      } else {
-        this.scene.add(child);
-        if (child.target) {
-          this.scene.add(child.target);
-        }
-      }
+
+
+    let zero = new THREE.Vector3();
+    newBox.getCenter(zero);
+    zero.negate();
+
+    let i = loadedObj.scene.children.length;
+    while (i--)
+    {
+      const item = loadedObj.scene.children[i];
+      this.scene.attach(item);
     }
+  
+    const box = new THREE.Box3();
+    const meshBox = new THREE.Box3();
+
+    this.scene.updateWorldMatrix(true, true);
+
+    this.scene.traverse((child) => {
+      if (child.isMesh) {
+        meshBox.setFromObject(child);
+        box.union(meshBox);
+      }
+    });
+
+    const center = new THREE.Vector3();
+    
+    // Check if any meshes were found so we don't return Infinity/NaN
+    if (!box.isEmpty()) {
+      box.getCenter(center);
+    }
+  
+    this.controls.target = center;
+
+    this.scene.updateMatrixWorld(true);
+
+    const objectsToRemove = [];
+
     this.scene.traverse((obj) => {
+      if (obj.name === 'camera_stash') {
+        cameraPosition = obj.position;
+      }
       if (obj.type === 'Mesh') {
         obj.material.vertexColors = false;
         obj.material.envMap = this.background;
@@ -768,23 +791,16 @@ class ModelViewerClass extends HTMLElement {
           this.triangles += +obj.geometry.index.count / 3;
         }
         newBox.expandByObject(obj);
-        this.materials.push(obj.material);
+        if (!this.materials.find((m) => { return m.uuid === obj.material.uuid; })) {
+          this.materials.push(obj.material);
+        }
       } else if (this.lightTypeMappings.find((m) => { return m.value === obj.type; })) {
-        this.lights.push(obj);
+        loadedObj.userData[obj.name] = {intensity: obj.intensity};
+        objectsToRemove.push(obj);
       }
     });
-    let zero = new THREE.Vector3();
-    newBox.getCenter(zero);
-    zero.negate();
-    this.scene.children.forEach((obj) => {
-      if (obj.userData.viewerSet) {
-        return;
-      }
-      if (obj.type === 'Mesh' || this.lightTypeMappings.find((m) => { return m.value === obj.type; })) {
-        obj.position.x += zero.x;
-        obj.position.y += zero.y;
-        obj.position.z += zero.z;
-      }
+    objectsToRemove.forEach((obj) => {
+      this.scene.remove(obj);
     });
 
     if (!cameraPosition) {
@@ -932,30 +948,44 @@ class ModelViewerClass extends HTMLElement {
     this.controls.update();
   }
 
-  createLights()
+  createLights(obj)
   {
-    if (this.lights.length > 0) {
-      return;
-    }
+
     var lightFront = new THREE.DirectionalLight(0xffffff, 1);
     lightFront.name = 'directional_finna_front';
     lightFront.userData.name = 'directional_finna_front';
     lightFront.position.set(0, 25, 25);
+
+    if (typeof obj.userData.directional_finna_front !== 'undefined') {
+      lightFront.intensity = obj.userData.directional_finna_front.intensity;
+    }
     lightFront.userData.viewerSet = true;
+
     var lightLeft = new THREE.DirectionalLight(0xffffff, 1);
     lightLeft.name = 'directional_finna_left';
     lightLeft.userData.name = 'directional_finna_left';
     lightLeft.position.set(-25, 25, 0);
+    if (typeof obj.userData.directional_finna_left !== 'undefined') {
+      lightLeft.intensity = obj.userData.directional_finna_left.intensity;
+    }
+
     lightLeft.userData.viewerSet = true;
     var lightRight = new THREE.DirectionalLight(0xffffff, 1);
     lightRight.name = 'directional_finna_right';
     lightRight.userData.name = 'directional_finna_right';
     lightRight.position.set(25, 25, 0);
+    if (typeof obj.userData.directional_finna_right !== 'undefined') {
+      lightRight.intensity = obj.userData.directional_finna_right.intensity;
+    }
     lightRight.userData.viewerSet = true;
+  
     var lightBack = new THREE.DirectionalLight(0xffffff, 1);
     lightBack.name = 'directional_finna_back';
     lightBack.userData.name = 'directional_finna_back';
     lightBack.position.set(0, 25, -25);
+    if (typeof obj.userData.directional_finna_back !== 'undefined') {
+      lightBack.intensity = obj.userData.directional_finna_back.intensity;
+    }
     lightBack.userData.viewerSet = true;
 
     this.lights.push(lightBack, lightFront, lightLeft, lightRight);
