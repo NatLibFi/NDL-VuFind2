@@ -42,7 +42,7 @@
       if (!isset($item['label'])) {
         $items[$i]['label'] = $item['label'] = $i + 1;
       }
-      $items[$i]['tabId'] = $tabId = str_replace(' ', '_', $item['label']);
+      $items[$i]['tabId'] = $tabId = preg_replace('/[^a-zA-Z0-9]/', '', $item['label']);
       $__listAttributes = $this->htmlAttributes($item['listAttributes'] ?? []);
       $__listAttributes->add('class', 'nav-item');
       $__listAttributes->add('id', 'tab-' . $tabId);
