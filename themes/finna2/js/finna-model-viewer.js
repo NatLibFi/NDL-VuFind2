@@ -732,9 +732,7 @@ class ModelViewerClass extends HTMLElement {
   
     const box = new THREE.Box3();
     const meshBox = new THREE.Box3();
-
     this.scene.updateWorldMatrix(true, true);
-
     this.scene.traverse((child) => {
       if (child.isMesh) {
         meshBox.setFromObject(child);
@@ -743,16 +741,12 @@ class ModelViewerClass extends HTMLElement {
     });
 
     const center = new THREE.Vector3();
-    
-    // Check if any meshes were found so we don't return Infinity/NaN
     if (!box.isEmpty()) {
       box.getCenter(center);
     }
   
     this.controls.target = center;
-
     this.scene.updateMatrixWorld(true);
-
     const objectsToRemove = [];
 
     this.scene.traverse((obj) => {
