@@ -24,6 +24,7 @@
  * @package  RecordDrivers
  * @author   Samuli Sillanpää <samuli.sillanpaa@helsinki.fi>
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
+ * @author   Minna Rönkä <minna.ronka@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:record_drivers Wiki
  */
@@ -50,6 +51,7 @@ use function strlen;
  * @package  RecordDrivers
  * @author   Samuli Sillanpää <samuli.sillanpaa@helsinki.fi>
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
+ * @author   Minna Rönkä <minna.ronka@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:record_drivers Wiki
  *
@@ -461,11 +463,13 @@ trait SolrFinnaTrait
     /**
      * Get an array of dedup and link data associated with the record.
      *
+     * @param bool $force Get results even if deduplication is not enabled.
+     *
      * @return array
      */
-    public function getMergedRecordData()
+    public function getMergedRecordData(bool $force = false)
     {
-        if (empty($this->searchSettings['Records']['deduplication'])) {
+        if (!$force && empty($this->searchSettings['Records']['deduplication'])) {
             // Do nothing if deduplication isn't enabled
             return [];
         }

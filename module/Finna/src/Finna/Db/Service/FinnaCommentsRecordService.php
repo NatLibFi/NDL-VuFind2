@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Resource list service.
+ * Finna comments-record service.
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2024-2025.
+ * Copyright (C) The National Library of Finland 2024-2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -30,12 +30,11 @@
 namespace Finna\Db\Service;
 
 use Finna\Db\Entity\FinnaCommentsRecordEntityInterface;
-use Finna\Db\Entity\FinnaResourceList;
 use VuFind\Db\Entity\CommentsEntityInterface;
 use VuFind\Db\Service\AbstractDbService;
 
 /**
- * Resource list service.
+ * Finna comments-record service.
  *
  * @category VuFind
  * @package  Db_Service
@@ -46,7 +45,7 @@ use VuFind\Db\Service\AbstractDbService;
 class FinnaCommentsRecordService extends AbstractDbService implements FinnaCommentsRecordServiceInterface
 {
     /**
-     * Create a FinnaResourceList entity object.
+     * Create a FinnaCommentsRecord entity object.
      *
      * @return FinnaCommentsRecordEntityInterface
      */
