@@ -35,18 +35,22 @@ finna-feed.feed-container {
         flex-direction: row;
         gap: 0.5em;
         line-height: 2em;
-    }
-    .title {
-        display: inline-block;
-        margin-top: 0px;
-        margin-bottom: 0px;
-        font-size: 1rem;
-        font-weight: 400;
-    }
-    a .title {
-        line-height: 2em;
-        &:hover {
+        .title {
+            display: inline-block;
+            padding: 0px;
+            margin-top: 0px;
+            margin-bottom: 0px;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: inherit;
+        }
+        a .title:hover {
             text-decoration: $link-hover-decoration;
+        }
+        .text {
+            margin-bottom: 0.3em;
+            color: $gray;
+            line-height: inherit;
         }
     }
     .date-with-text {
@@ -64,10 +68,6 @@ finna-feed.feed-container {
         .link-text {
             margin-left: 3.5rem;
         }
-    }
-    .text {
-        margin-bottom: 0.3em;
-        color: $gray;
     }
     .xcal-fields {
         margin-bottom: 0px;
