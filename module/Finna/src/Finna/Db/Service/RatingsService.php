@@ -252,7 +252,7 @@ class RatingsService extends \VuFind\Db\Service\RatingsService implements Rating
         $linkedRecordIds = array_map(fn ($r) => $r->getRecordId(), $ratingLinks);
         $missingRecordIds = array_diff($recordIds, $linkedRecordIds);
 
-        // Flush only once in the end:
+        // Add links and flush only once in the end:
         foreach ($missingRecordIds as $recordId) {
             $ratingsRecord = $ratingRecordsService->createEntity();
             $ratingsRecord->setRating($rating)
