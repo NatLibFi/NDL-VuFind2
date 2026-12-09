@@ -116,7 +116,7 @@ class ModelViewerClass extends HTMLElement {
           'transmission', 'bumpScale', 'envMapIntensity'
         ],
         basic: [
-          'uuid', 'name', 'intensity', 'roughness', 'metalness', 'specular', 'envMapIntensity'
+          'uuid', 'name', 'intensity', 'roughness', 'metalness', 'envMapIntensity'
         ]
       },
       allowedSubProperties: [
