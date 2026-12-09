@@ -77,11 +77,13 @@
                       aria-label="<?=$title . $this->escapeHtmlAttr(' ' . $material['format'] . ' ' . $filesize . ' ' . $externalLinkText) ?>" target="_blank">
                       <?=$this->icon($isHtml ? 'external-link' : 'download', 'icon-link__icon') ?>
                       <span class="icon-link__label"><?= $title ?></span>
-                    </a><span aria-hidden="true">
-                    (<?= $isHtml
-                      ? $this->escapeHtml($externalLinkText)
-                      : $this->escapeHtml($material['format'] . ($filesize ? (', ' . $filesize) : ''))
-                    ?>)</span>
+                    </a>
+                    <span aria-hidden="true">
+                      (<?= $isHtml
+                        ? $this->escapeHtml($externalLinkText)
+                        : $this->escapeHtml($material['format'] . ($filesize ? (', ' . $filesize) : ''))
+                      ?>)
+                    </span>
                   <?php elseif ($externalLink): ?>
                     <a class="icon-link" href="<?= $externalLink ?>" aria-label="<?= $this->escapeHtmlAttr($externalLinkText) ?>"
                       target="_blank"><?=$this->icon('external-link', 'icon-link__icon') ?><span class="icon-link__label"><?= $title ?></span></a>
