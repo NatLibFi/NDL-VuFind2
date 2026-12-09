@@ -204,7 +204,6 @@ class VerifyRecordLinks extends AbstractUtilCommand
         foreach ($batch as $current) {
             $comment = $current['comment'];
             $recordId = $current['recordId'];
-
             $recordIds = $allIds[$recordId] ?? [$recordId];
 
             $linkedRecordIds = [];

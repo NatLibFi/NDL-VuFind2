@@ -33,7 +33,7 @@ use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Entity\RatingsEntityInterface;
 
 /**
- * Entity model for finna_comments_record table.
+ * Entity model for finna_ratings_record table.
  *
  * @category VuFind
  * @package  Database
