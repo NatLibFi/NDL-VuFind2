@@ -4,7 +4,7 @@
   $content = [];
   $active = true;
   foreach ($linkDetails as $name => $links) {
-    if (!$links['count'] || !in_array($name, ['videoURLs', 'audioURLs', 'modelURLs', 'iiifManifests'])) {
+    if (!$links['count'] || !in_array($name, ['videoURLs', 'audioURLs', 'modelURLs', 'iiifManifests', 'images'])) {
       continue;
     }
     $navTab = [
@@ -18,7 +18,7 @@
         'data-bs-toggle' => 'tab',
       ],
     ];
-    $navContent = $this->render("record/mediatabs/$name.phtml", [...$links, 'driver' => $this->driver]);
+    $navContent = $this->render("record/mediatabs/$name.phtml", [$name => $links, 'driver' => $this->driver]);
     $active = false;
     $navigation[] = [
       'tab' => $navTab,
