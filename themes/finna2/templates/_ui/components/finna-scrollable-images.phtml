@@ -1,0 +1,42 @@
+<?php
+  $id = uniqid('finna-scrollable-images-');
+  $divAttrs = [
+    'class' => trim(($this->class ?? '') . ' ' . $this->_componentClass),
+    'id' => $id,
+  ];
+  $images = $this->images ?? [];
+?>
+<div<?= $this->htmlAttributes($divAttrs); ?>>
+  <div class="images">
+    <?php foreach ($images as $index => $data): ?>
+      <?php foreach ($data['urls'] ?? [] as $size => $image): ?>
+      <?php if ($size !== 'large') {
+      continue;
+      } ?>
+      <div>
+        <?php
+          $imgAttrs = [
+            'class' => 'display-image',
+            'data-src' => $image,
+            'data-id' => $index,
+          ];
+        ?>
+        <img<?= $this->htmlAttributes($imgAttrs); ?>>
+      </div>
+      <?php endforeach; ?> 
+    <?php endforeach; ?>
+  </div>
+  <div class="paginator">
+      <?php foreach ($images as $index => $sizes): ?>
+        <div></div>
+      <?php endforeach; ?>
+  </div>
+</div>
+<?php
+$script = <<<JS
+              finna.scriptLoader.load({'finna-scrollable-images': 'components/finna-scrollable-images.js'}, function() {
+                finna.scrollableImages.initComponent('{$id}');
+              });
+            JS;
+?>
+<?= $this->assetManager()->outputInlineScriptString($script); ?>

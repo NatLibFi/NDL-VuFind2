@@ -93,6 +93,10 @@
                     "desc": "https://someiiif.ti/filepath_here"
                 }
             ]
+        },
+        "modelURLs": {
+            "count": 0,
+            "urls": []
         }
     },
     "has no urls": {
@@ -117,6 +121,10 @@
             "urls": []
         },
         "iiifManifests":{
+            "count": 0,
+            "urls": []
+        },
+        "modelURLs": {
             "count": 0,
             "urls": []
         }
@@ -198,6 +206,10 @@
                     "desc": "https://someiiif.ti/filepath_here"
                 }
             ]
+        },
+        "modelURLs": {
+            "count": 0,
+            "urls": []
         }
     },
     "has no other urls": {
@@ -260,6 +272,10 @@
                     "desc": "https://someiiif.ti/filepath_here"
                 }
             ]
+        },
+        "modelURLs": {
+            "count": 0,
+            "urls": []
         }
     },
     "every url is the same url with different keys and values": {
@@ -331,6 +347,10 @@
                     "desc": "same_url.it"
                 }
             ]
+        },
+        "modelURLs": {
+            "count": 0,
+            "urls": []
         }
     },
        "urls have access restrictions": {
@@ -425,6 +445,10 @@
                     }
                 }
             ]
+        },
+        "modelURLs": {
+            "count": 0,
+            "urls": []
         }
     },
     "URL deduplication": {
@@ -467,6 +491,10 @@
             "urls": []
         },
         "iiifManifests": {
+            "count": 0,
+            "urls": []
+        },
+        "modelURLs": {
             "count": 0,
             "urls": []
         }

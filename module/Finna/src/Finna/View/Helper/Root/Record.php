@@ -1569,11 +1569,23 @@ class Record extends \VuFind\View\Helper\Root\Record
     {
         $renderedURLs = [];
         $result = [
+            'images' => [
+                'count' => 0,
+                'urls' => [],
+            ],
+            'iiifManifests' => [
+                'count' => 0,
+                'urls' => [],
+            ],
             'videoURLs' => [
                 'count' => 0,
                 'urls' => [],
             ],
             'audioURLs' => [
+                'count' => 0,
+                'urls' => [],
+            ],
+            'modelURLs' => [
                 'count' => 0,
                 'urls' => [],
             ],
@@ -1589,10 +1601,6 @@ class Record extends \VuFind\View\Helper\Root\Record
                 'count' => 0,
                 'urls' => [],
             ],
-            'iiifManifests' => [
-                'count' => 0,
-                'urls' => [],
-            ],
         ];
         $recordLinker = $this->getView()->plugin('recordLinker');
         $allURLs['iiifManifests'] = $this->driver->tryMethod('getIiifManifests', [], []);
@@ -1601,6 +1609,18 @@ class Record extends \VuFind\View\Helper\Root\Record
         $allURLs['otherURLs'] = $this->getLinkDetails(
             ($this->getView()->plugin('openUrl'))($this->driver, 'record')->isActive()
         );
+
+        if ($this->hasLargeImageLayout() && $this->getImagePopupZoom() && $this->getAllImages(true, true)) {
+            $result['iiifManifests']['count']++;
+            $result['iiifManifests']['urls'][] = [
+                'url' => $this->getView()->plugin('recordLinker')
+                ->getGeneratedIiifManifestUrl($this->driver),
+            ];
+        } else {
+            $images = $this->recordImageHelper->getAllImagesAsCoverLinks([], true, true);
+            $result['images']['count'] += count($images);
+            $result['images']['urls'] = $images;
+        }
 
         $allURLs['mergedURLs'] = $this->driver->tryMethod('getMergedRecordData', [], [])['urls'] ?? [];
 
