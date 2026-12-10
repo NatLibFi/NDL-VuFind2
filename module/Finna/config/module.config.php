@@ -402,7 +402,7 @@ $config = [
             'Finna\OrganisationInfo\OrganisationInfo' => 'Finna\OrganisationInfo\OrganisationInfoFactory',
             'Finna\OrganisationInfo\Provider\Kirkanta' => 'Finna\OrganisationInfo\Provider\AbstractProviderFactory',
             'Finna\OrganisationInfo\Provider\MuseotFi' => 'Finna\OrganisationInfo\Provider\AbstractProviderFactory',
-            \Finna\Ratings\RatingsService::class => \VuFind\Ratings\RatingsServiceFactory::class,
+            \Finna\Ratings\RatingsService::class => \Finna\Ratings\RatingsServiceFactory::class,
             'Finna\Record\Loader' => 'Finna\Record\LoaderFactory',
             \Finna\Record\IIIF\IIIFManifestGenerator::class => \Finna\Record\IIIF\IIIFManifestGeneratorFactory::class,
             \Finna\Record\ResourcePopulator::class => \VuFind\Record\ResourcePopulatorFactory::class,
@@ -637,6 +637,8 @@ $config = [
                         => \Finna\Db\Entity\FinnaFeedback::class,
                     \Finna\Db\Entity\FinnaPageViewStatsEntityInterface::class
                         => \Finna\Db\Entity\FinnaPageViewStats::class,
+                    \Finna\Db\Entity\FinnaRatingsRecordEntityInterface::class
+                        => \Finna\Db\Entity\FinnaRatingsRecord::class,
                     \Finna\Db\Entity\FinnaRecordStatsLogEntityInterface::class
                         => \Finna\Db\Entity\FinnaRecordStatsLog::class,
                     \Finna\Db\Entity\FinnaRecordViewEntityInterface::class
@@ -686,6 +688,8 @@ $config = [
                     \Finna\Db\Entity\FinnaFeedback::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
                     \Finna\Db\Entity\FinnaPageViewStats::class
                         => \Laminas\ServiceManager\Factory\InvokableFactory::class,
+                    \Finna\Db\Entity\FinnaRatingsRecord::class
+                        => \Laminas\ServiceManager\Factory\InvokableFactory::class,
                     \Finna\Db\Entity\FinnaRecordStatsLog::class
                         => \Laminas\ServiceManager\Factory\InvokableFactory::class,
                     \Finna\Db\Entity\FinnaRecordView::class
@@ -721,6 +725,8 @@ $config = [
                     \Finna\Db\Service\FinnaDueDateReminderService::class
                         => \VuFind\Db\Service\AbstractDbServiceFactory::class,
                     \Finna\Db\Service\FinnaFeedbackService::class => \VuFind\Db\Service\AbstractDbServiceFactory::class,
+                    \Finna\Db\Service\FinnaRatingsRecordService::class
+                        => \VuFind\Db\Service\AbstractDbServiceFactory::class,
                     \Finna\Db\Service\FinnaResourceListService::class
                         => \VuFind\Db\Service\AbstractDbServiceFactory::class,
                     \Finna\Db\Service\FinnaResourceListResourceService::class
@@ -747,6 +753,8 @@ $config = [
                         => \Finna\Db\Service\FinnaDueDateReminderService::class,
                     \Finna\Db\Service\FinnaFeedbackServiceInterface::class
                         => \Finna\Db\Service\FinnaFeedbackService::class,
+                    \Finna\Db\Service\FinnaRatingsRecordServiceInterface::class
+                        => \Finna\Db\Service\FinnaRatingsRecordService::class,
                     \Finna\Db\Service\FinnaResourceListServiceInterface::class
                         => \Finna\Db\Service\FinnaResourceListService::class,
                     \Finna\Db\Service\FinnaResourceListResourceServiceInterface::class
