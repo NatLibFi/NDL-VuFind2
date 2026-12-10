@@ -188,7 +188,7 @@ class CommentRecord extends \VuFind\AjaxHandler\CommentRecord
                 $resource
             );
 
-            // Add comment to deduplicated records
+            // Link comment to deduplicated records
             $results = $this->searchRunner->run(
                 ['lookfor' => 'local_ids_str_mv:"' . addcslashes($id, '"') . '"'],
                 $source,
@@ -222,6 +222,7 @@ class CommentRecord extends \VuFind\AjaxHandler\CommentRecord
             && ('' !== $rating
             || $this->accountCapabilities->isRatingRemovalAllowed())
         ) {
+            // Add or edit rating and link rating to deduplicated records
             $this->ratingsService->saveRating(
                 $driver,
                 $this->user->getId(),
