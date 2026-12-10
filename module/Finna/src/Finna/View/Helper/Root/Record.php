@@ -1572,37 +1572,30 @@ class Record extends \VuFind\View\Helper\Root\Record
             'videoURLs' => [
                 'count' => 0,
                 'urls' => [],
-                'template' => 'videos',
             ],
             'audioURLs' => [
                 'count' => 0,
                 'urls' => [],
-                'template' => 'audios',
             ],
             'modelURLs' => [
                 'count' => 0,
                 'urls' => [],
-                'template' => 'models',
             ],
             'otherURLs' => [
                 'count' => 0,
                 'urls' => [],
-                'template' => false,
             ],
             'onlineURLs' => [
                 'count' => 0,
                 'urls' => [],
-                'template' => false,
             ],
             'mergedURLs' => [
                 'count' => 0,
                 'urls' => [],
-                'template' => false,
             ],
             'iiifManifests' => [
                 'count' => 0,
                 'urls' => [],
-                'template' => 'images',
             ],
         ];
         $recordLinker = $this->getView()->plugin('recordLinker');

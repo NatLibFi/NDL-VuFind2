@@ -92,7 +92,7 @@ class IIIFManifestGenerator implements HttpServiceAwareInterface, TranslatorAwar
      */
     public function generate(RecordDriver $driver, ?array $images = null): ?object
     {
-        $images      ??= $driver->tryMethod('getAllImages');
+        $images ??= $driver->tryMethod('getAllImages');
         $recordId    = $driver->getUniqueID();
         $source      = $driver->getSourceIdentifier();
         $manifestId  = $this->recordLinker->getGeneratedIiifManifestUrl($driver);

@@ -587,7 +587,7 @@ trait FinnaRecordTrait
     }
 
     /**
-     * Get access restrictions for links
+     * Get access restrictions for links.
      *
      * @return array
      */

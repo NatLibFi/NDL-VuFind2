@@ -1,4 +1,4 @@
-/*global VuFind, videojs, finna, priorityNav, bootstrap, unwrapJQuery, Popper */
+/*global VuFind, finna, priorityNav, bootstrap, unwrapJQuery, Popper */
 finna.layout = (function finnaLayout() {
   /**
    * Initialize a throttled resize listener
@@ -745,60 +745,6 @@ finna.layout = (function finnaLayout() {
   }
 
   /**
-   * Initialize audio buttons
-   */
-  function initAudioButtons() {
-    var scripts = {
-      'videojs': 'vendor/video.min.js',
-      'finna-audio-player': 'finna-audio-player.js',
-    };
-    var subScripts = {
-      'videojs-hotkeys': 'vendor/videojs.hotkeys.min.js',
-      'videojs-quality': 'vendor/videojs-contrib-quality-levels.js',
-      'videojs-airplay': 'vendor/silvermine-videojs-airplay.min.js',
-    };
-    $('.audio-accordion .audio-item-wrapper').each(function initAudioPlayer() {
-      var self = $(this);
-      self.addClass('done');
-      var play = self.find('.play');
-      var source = self.find('source');
-      play.one('click', function onPlay() {
-        console.log('test');
-        finna.scriptLoader.load(
-          scripts,
-          () => {
-            finna.scriptLoader.load(
-              subScripts,
-              function onVideoJsLoaded() {
-                self.find('.audio-player-wrapper').removeClass('hide');
-                var audio = self.find('audio');
-                audio.removeClass('hide').addClass('video-js');
-                source.attr('src', source.data('src'));
-                finna.audioPlayer.initPlayer(audio);
-                play.remove();
-                self.find('.vjs-play-control').focus();
-              }
-            );
-          }
-        );
-      });
-      play.on('keydown', function onKeyDown(e) {
-        if (e.which === 13 || e.which === 32) {
-          e.preventDefault();
-          play.trigger('click');
-        }
-      });
-    });
-    $('finna-video').on('keydown', function onKeyDown(e) {
-      if (e.which === 13 || e.which === 32) {
-        e.preventDefault();
-        $(this).trigger('click');
-      }
-    });
-
-  }
-
-  /**
    * Init model viewer buttons
    */
   function initModelButtons() {
@@ -1167,7 +1113,6 @@ finna.layout = (function finnaLayout() {
       initLightboxLogin();
       initOrganisationInfoWidgets();
       initOrganisationPageLinks();
-      initAudioButtons();
       initPriorityNav();
       setImagePaginatorTranslations();
       initImagePaginators();
@@ -1177,7 +1122,6 @@ finna.layout = (function finnaLayout() {
       initOffcanvas();
       initMobileNavBtnAnimation();
     },
-    initAudioButtons: initAudioButtons,
     initModelButtons: initModelButtons,
     showPostLoginLightbox: showPostLoginLightbox
   };

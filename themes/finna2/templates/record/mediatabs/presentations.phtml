@@ -4,22 +4,21 @@
   $content = [];
   $active = true;
   foreach ($linkDetails as $name => $links) {
-    if (!$links['count'] || !$links['template']) {
+    if (!$links['count'] || !in_array($name, ['videoURLs', 'audioURLs', 'modelURLs', 'iiifManifests'])) {
       continue;
     }
-    $label = $links['template'];
     $navTab = [
       'active' => $active,
       'ariaCurrent' => $active,
-      'description' => 'Presentations of ' . $label,
-      'label' => $label,
-      'link' => '#record-presentation-' . $label,
+      'description' => 'Presentations of ' . $name,
+      'label' => $name,
+      'link' => '#record-presentation-' . $name,
       '__linkAttributes' => [
-        'data-bs-target' => '#record-presentation-' . $label,
+        'data-bs-target' => '#record-presentation-' . $name,
         'data-bs-toggle' => 'tab',
       ],
     ];
-    $navContent = $this->render("record/mediatabs/$label.phtml", [...$links, 'driver' => $this->driver]);
+    $navContent = $this->render("record/mediatabs/$name.phtml", [...$links, 'driver' => $this->driver]);
     $active = false;
     $navigation[] = [
       'tab' => $navTab,
@@ -39,7 +38,7 @@
         'items' => array_column($navigation, 'tab'),
         'attributes' => $tabsAttrs,
       ]
-    ) 
+    )
   ?>
   <div class="tab-content">
     <?php foreach ($navigation as $i => $values):?>

@@ -1,4 +1,4 @@
-/* videojs, VuFind */
+/* global finna, videojs, VuFind */
 finna.audioPlayer = (() => {
   let audioPlayers = [];
 
@@ -12,6 +12,18 @@ finna.audioPlayer = (() => {
     'videojs-airplay': 'vendor/silvermine-videojs-airplay.min.js',
   };
 
+  /**
+   * Dispose all initialized audio players
+   */
+  function disposePlayers() {
+    audioPlayers.forEach((audio) => { audio.dispose() });
+    audioPlayers = [];
+  }
+
+  /**
+   * Initialize a single audio player
+   * @param {HTMLAudioElement} audio The audio element to initialize as a player.
+   */
   function initPlayer(audio) {
     const audioPlayer = videojs(
       audio.attr('id'),
@@ -30,7 +42,6 @@ finna.audioPlayer = (() => {
       element.classList.add('done');
       element.querySelector('.play').addEventListener('click', () => {
         element.querySelector('.audio-player-wrapper').classList.remove('hide');
-        const audioPlayer = element.querySelector('audio');
       }, {once: true})
     });
     $('.audio-accordion .audio-item-wrapper').each(function initAudioPlayer() {
@@ -39,7 +50,6 @@ finna.audioPlayer = (() => {
       var play = self.find('.play');
       var source = self.find('source');
       play.one('click', function onPlay() {
-        console.log('test');
         finna.scriptLoader.load(
           scripts,
           () => {
@@ -71,12 +81,6 @@ finna.audioPlayer = (() => {
         $(this).trigger('click');
       }
     });
-  }
-
-  function disposePlayers() {
-    console.log('disposing');
-    audioPlayers.forEach((audio) => {audio.dispose()});
-    audioPlayers = [];
   }
 
   return {
