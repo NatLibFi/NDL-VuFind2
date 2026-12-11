@@ -5,6 +5,7 @@
  * @param int       headingLevel    Level of heading element, h2 as default.
  * @param string    attributes      Attributes applied to the container of scrollable list element.
  * @param array     items           Items (links) in scrollable list.
+ *  @param string    linkElement     Link content HTML. If used, other variables for item are ignored.
  *  @param string    type            'link' or 'dropdown' for dropdown menu button, 'link' as default.
  *  @param string    href            'href' attribute.
  *  @param string    label           Link text.
@@ -37,7 +38,7 @@
         <li class="list-scrollable__list-item js-list-item scrollable-list-item">
           <?php $__type = $__item['type'] ?? 'link'; ?>
           <?php if ($__type === 'dropdown'): ?>
-            <a class="dropdown-toggle icon-link" data-bs-toggle="dropdown" href="#" role="button">
+            <a class="dropdown-toggle icon-link js-list-link" data-bs-toggle="dropdown" href="#" role="button">
               <?php if (isset($__item['icon'])): ?>
                 <?= $this->icon($__item['icon'], 'icon-link__icon') ?>
               <?php elseif (isset($__item['iconElement'])): ?>
@@ -49,26 +50,34 @@
             <ul class="dropdown-menu">
               <?php foreach ($__item['dropdownItems'] ?? [] as $__dropdownItem): ?>
                 <li>
-                  <a class="dropdown-item" href="<?=$this->escapeHtmlAttr($__dropdownItem['href'] ?? '') ?>" <?php if (isset($__dropdownItem['target'])): ?>target="<?=$this->escapeHtmlAttr($__dropdownItem['target']) ?>"<?php endif;?>>
-                    <?php if (isset($__dropdownItem['icon'])): ?>
-                      <?= $this->icon($__dropdownItem['icon']) ?>
-                    <?php elseif (isset($__dropdownItem['iconElement'])): ?>
-                      <span><i class="icon icon--font <?= $this->escapeHtmlAttr($__dropdownItem['iconElement']) ?>" aria-hidden="true"></i></span>
-                    <?php endif; ?>
-                    <span><?= $this->transEsc($__dropdownItem['label'] ?? ''); ?></span>
-                  </a>
+                  <?php if (isset($__dropdownItem['linkElement'])): ?>
+                    <?= $__dropdownItem['linkElement']; ?>
+                  <?php else: ?>
+                    <a class="dropdown-item" href="<?=$this->escapeHtmlAttr($__dropdownItem['href'] ?? '') ?>" <?php if (isset($__dropdownItem['target'])): ?>target="<?=$this->escapeHtmlAttr($__dropdownItem['target']) ?>"<?php endif;?>>
+                      <?php if (isset($__dropdownItem['icon'])): ?>
+                        <?= $this->icon($__dropdownItem['icon']) ?>
+                      <?php elseif (isset($__dropdownItem['iconElement'])): ?>
+                        <span><i class="icon icon--font <?= $this->escapeHtmlAttr($__dropdownItem['iconElement']) ?>" aria-hidden="true"></i></span>
+                      <?php endif; ?>
+                      <span><?= $this->transEsc($__dropdownItem['label'] ?? ''); ?></span>
+                    </a>
+                  <?php endif; ?>
                 </li>
               <?php endforeach; ?>
             </ul>
           <?php else: ?>
-            <a class="icon-link" href="<?=$this->escapeHtmlAttr($__item['href'] ?? '')?>" <?php if (isset($__item['target'])): ?>target="<?=$this->escapeHtmlAttr($__item['target']) ?>"<?php endif;?>>
-              <?php if (isset($__item['icon'])): ?>
-                <?= $this->icon($__item['icon'], 'icon-link__icon') ?>
-              <?php elseif (isset($__item['iconElement'])): ?>
-                <span class="icon-link__icon"><i class="icon icon--font <?=$this->escapeHtmlAttr($__item['iconElement']) ?>" aria-hidden="true"></i></span>
-              <?php endif; ?>
-              <span class="icon-link__label"><?= $this->transEsc($__item['label'] ?? ''); ?></span>
-            </a>
+            <?php if (isset($__item['linkElement'])): ?>
+              <?= $__item['linkElement']; ?>
+            <?php else: ?>
+              <a class="icon-link js-list-link" href="<?=$this->escapeHtmlAttr($__item['href'] ?? '')?>" <?php if (isset($__item['target'])): ?>target="<?=$this->escapeHtmlAttr($__item['target']) ?>"<?php endif;?>>
+                <?php if (isset($__item['icon'])): ?>
+                  <?= $this->icon($__item['icon'], 'icon-link__icon') ?>
+                <?php elseif (isset($__item['iconElement'])): ?>
+                  <span class="icon-link__icon"><i class="icon icon--font <?=$this->escapeHtmlAttr($__item['iconElement']) ?>" aria-hidden="true"></i></span>
+                <?php endif; ?>
+                <span class="icon-link__label"><?= $this->transEsc($__item['label'] ?? ''); ?></span>
+              </a>
+            <?php endif; ?>
           <?php endif; ?>
         </li>
       <?php endforeach; ?>

@@ -70,7 +70,7 @@ finna.scrollableList = (function finnaScrollableList() {
         link.parentElement.classList.add("active");
         updateTabIndexes(link);
 
-        link.scrollIntoView({ behavior: "smooth", inline: "center" });
+        link.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         link.focus({ preventScroll: true });
       }
 
