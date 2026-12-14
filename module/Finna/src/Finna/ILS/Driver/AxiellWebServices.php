@@ -2567,8 +2567,7 @@ class AxiellWebServices extends \VuFind\ILS\Driver\AbstractBase implements
      */
     public function renewMyItems($renewDetails)
     {
-        $succeeded = 0;
-        $results = ['blocks' => [], 'details' => []];
+        $results = ['details' => []];
 
         $username = $renewDetails['patron']['cat_username'];
         $password = $renewDetails['patron']['cat_password'];

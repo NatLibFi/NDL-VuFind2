@@ -192,6 +192,14 @@
   }
 }
 
+.delete-list-wrapper {
+  .dropdown-header {
+    min-width: 300px;
+    white-space: initial;
+    font-size: 1rem;
+  }
+}
+
 // MyResearch sidebar
 .useraccount-nav {
   z-index: 2;

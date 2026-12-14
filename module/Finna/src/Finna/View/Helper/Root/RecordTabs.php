@@ -63,6 +63,8 @@ class RecordTabs extends \VuFind\View\Helper\Root\RecordTabs
         }
         if (isset($result['details'])) {
             $recordHelper = $this->getView()->plugin('icon');
+            $translator = $this->getView()->plugin('translate');
+            $result['details']['buttonAttributes'] = ['aria-label' => $translator('Staff View')];
             $result['details']['description'] = '';
             $result['details']['icon'] = [
                 'name' => 'staff-view',

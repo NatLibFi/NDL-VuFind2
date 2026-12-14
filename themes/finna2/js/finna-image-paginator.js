@@ -983,6 +983,7 @@ FinnaPaginator.prototype.setTrigger = function setTrigger(imagePopup) {
     _.viewer = undefined;
   }
   if (imageType === 'model') {
+    _.trigger.css('aspect-ratio', '');
     _.viewer = _.createModelViewer(imagePopup);
     _.trigger.append(_.viewer);
     _.trigger.trigger('removeclick.finna');
