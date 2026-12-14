@@ -366,5 +366,41 @@
         },
         "iiifManifests": [],
         "accessRestrictions": {}
+    },
+    "other urls come after video and audio urls": {
+        "onlineURLs": [],
+        "urls": [
+            {
+                "url": "http://test_url_4/v/another_thing",
+                "desc": "Video of manuls and minuls",
+                "embed": "video",
+                "format": "mp4",
+                "videoSources": [
+                    {
+                        "src": "http://test_url_4/v/another_thing",
+                        "type": "video/mp4"
+                    }
+                ]
+            },
+            {
+                "url": "https://test_url_1.tt/test.pdf",
+                "desc": "URL for a imaginary PDF",
+                "source": "test 2"
+            },
+            {
+                "url": "https://test_url_6/a/audio_file",
+                "desc": "Audio of manuls",
+                "embed": "audio",
+                "type": "audio",
+                "codec": "wav"
+            },
+            {
+                "url": "http://test_url_2.tt/narnia",
+                "desc": "URL to narnia",
+                "source": "test 513"
+            }
+        ],
+        "mergedData": {},
+        "iiifManifests": []
     }
 }
