@@ -215,26 +215,28 @@ finna.layout = (function finnaLayout() {
    */
   function moveFocusToInfoOnMapPage() {
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.jump-to-info')) return;
-      const end = Date.now() + 750;
-      const iv = setInterval(() => {
-        const t = document.getElementById('map-info');
-        if (!t && Date.now() <= end) {
-          return;
+      if (!e.target.closest('.jump-to-info')) {
+        return;
+      }
+      const focus = (el) => {
+        el.tabIndex = -1;
+        el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        el.focus({ preventScroll: true });
+        setTimeout(() => el.removeAttribute('tabindex'), 700);
+      };
+      const el = document.getElementById('map-info');
+      if (el) {
+        focus(el);
+        return;
+      }
+      const obs = new MutationObserver(() => {
+        const found = document.getElementById('map-info');
+        if (found) {
+          obs.disconnect();
+          focus(found);
         }
-        clearInterval(iv);
-        if (!t) {
-          return;
-        }
-        t.setAttribute('tabindex', '-1');
-        t.scrollIntoView({ behavior: 'auto', block: 'start' });
-        t.focus({ preventScroll: true });
-        setTimeout(() => {
-          if (t.getAttribute('tabindex') === '-1') {
-            t.removeAttribute('tabindex');
-          }
-        }, 700);
-      }, 50);
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
     });
   }
 
