@@ -38,15 +38,6 @@
       padding-left: ($spacer * 0.25);
     }
   }
-  @container (max-width: 232px) {
-    .icon + span {
-      display: inline-block;
-      max-width: 200px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  }
   .more-less-btn-wrapper .btn,
   a.more-narrow-toggle {
     display: flex;
@@ -400,6 +391,13 @@
   }
 }
 @include media-breakpoint-down(lg) {
+  .icon + span {
+    display: inline-block;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  } 
   .geographic-facet .map-controls {
     a.map-control,
     a.user-location-filter {
