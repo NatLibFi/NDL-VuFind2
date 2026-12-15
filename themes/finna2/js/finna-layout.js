@@ -216,16 +216,24 @@ finna.layout = (function finnaLayout() {
   function moveFocusToInfoOnMapPage() {
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.jump-to-info')) return;
-      const end = Date.now() + 5000;
+      const end = Date.now() + 750;
       const iv = setInterval(() => {
         const t = document.getElementById('map-info');
-        if (!t && Date.now() <= end) return;
+        if (!t && Date.now() <= end) {
+          return;
+        }
         clearInterval(iv);
-        if (!t) return;
+        if (!t) {
+          return;
+        }
         t.setAttribute('tabindex', '-1');
         t.scrollIntoView({ behavior: 'auto', block: 'start' });
         t.focus({ preventScroll: true });
-        setTimeout(() => { if (t.getAttribute('tabindex') === '-1') t.removeAttribute('tabindex'); }, 700);
+        setTimeout(() => {
+          if (t.getAttribute('tabindex') === '-1') {
+            t.removeAttribute('tabindex');
+          }
+        }, 700);
       }, 50);
     });
   }
