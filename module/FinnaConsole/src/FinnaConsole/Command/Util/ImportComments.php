@@ -31,12 +31,12 @@ namespace FinnaConsole\Command\Util;
 
 use DateTime;
 use Finna\Db\Service\CommentsServiceInterface;
+use Finna\Db\Service\RatingsServiceInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
-use VuFind\Db\Service\RatingsServiceInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\Record\Loader as RecordLoader;
 use VuFind\Record\ResourcePopulator;
@@ -363,6 +363,7 @@ class ImportComments extends AbstractUtilCommand
                     ->setCreated($timestampDateTime)
                     ->setRating($rating);
                 $this->ratingsService->persistEntity($newRating);
+                $this->ratingsService->addRecordLinks($newRating, [$recordId]);
                 $this->log("Added rating {$newRating->getId()} for record $recordId (row $count)");
                 ++$ratingCount;
             }

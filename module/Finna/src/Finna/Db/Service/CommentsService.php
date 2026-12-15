@@ -5,7 +5,7 @@
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2024-2025.
+ * Copyright (C) The National Library of Finland 2024-2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -23,6 +23,7 @@
  * @category VuFind
  * @package  Database
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
+ * @author   Minna Rönkä <minna.ronka@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
  */
@@ -48,6 +49,7 @@ use VuFind\Db\PersistenceManager;
 use VuFind\Db\Service\DbServiceAwareTrait;
 
 use function assert;
+use function is_int;
 
 /**
  * Database service for Comments.
@@ -55,6 +57,7 @@ use function assert;
  * @category VuFind
  * @package  Database
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
+ * @author   Minna Rönkä <minna.ronka@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
  */
@@ -314,21 +317,29 @@ class CommentsService extends \VuFind\Db\Service\CommentsService implements Comm
     }
 
     /**
-     * Change all matching comments to use the new resource ID instead of the old one (called when an ID changes).
+     * Link the comment to multiple records by creating finna_comments_record links.
      *
-     * @param int|CommentsEntityInterface $commentId Comment ID
-     * @param array                       $recordIds Record IDs
+     * @param int|CommentsEntityInterface $commentOrId Comment object or identifier
+     * @param array                       $recordIds   Record IDs
      *
      * @return void
      */
-    public function addRecordLinks(int|CommentsEntityInterface $commentId, array $recordIds): void
+    public function addRecordLinks(int|CommentsEntityInterface $commentOrId, array $recordIds): void
     {
-        if (!($comment = $this->getEntityById(CommentsEntityInterface::class, $commentId))) {
+        if (
+            !($comment = is_int($commentOrId)
+            ? $this->getEntityById(CommentsEntityInterface::class, $commentOrId)
+            : $commentOrId)
+        ) {
             throw new \Exception('Comment not found');
         }
+        // Only handle records that are not already linked to the comment
+        $commentLinks = $this->getDbService(FinnaCommentsRecordServiceInterface::class)->findByComment($comment);
+        $linkedRecordIds = array_map(fn ($c) => $c->getRecordId(), $commentLinks);
+        $missingRecordIds = array_diff($recordIds, $linkedRecordIds);
 
         // Flush only once in the end:
-        foreach ($recordIds as $recordId) {
+        foreach ($missingRecordIds as $recordId) {
             $commentsRecord = $this->createFinnaCommentsRecordEntity();
             $commentsRecord->setComment($comment)
                 ->setRecordId($recordId);

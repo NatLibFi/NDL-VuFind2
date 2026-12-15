@@ -5,7 +5,7 @@
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2025.
+ * Copyright (C) The National Library of Finland 2025-2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -23,6 +23,7 @@
  * @category VuFind
  * @package  Database
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
+ * @author   Minna Rönkä <minna.ronka@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
  */
@@ -39,6 +40,7 @@ use VuFind\Db\Entity\UserEntityInterface;
  * @category VuFind
  * @package  Database
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
+ * @author   Minna Rönkä <minna.ronka@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:database_gateways interface
  */
@@ -73,4 +75,14 @@ interface RatingsServiceInterface extends \VuFind\Db\Service\RatingsServiceInter
         ResourceEntityInterface $resource,
         ?UserEntityInterface $user
     ): ?RatingsEntityInterface;
+
+    /**
+     * Link the rating to multiple records by creating finna_ratings_record links.
+     *
+     * @param int|RatingsEntityInterface $ratingOrId Rating object or identifier
+     * @param array                      $recordIds  Record IDs
+     *
+     * @return void
+     */
+    public function addRecordLinks(int|RatingsEntityInterface $ratingOrId, array $recordIds): void;
 }

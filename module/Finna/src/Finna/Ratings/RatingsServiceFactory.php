@@ -27,11 +27,11 @@
  * @link     https://vufind.org Main Page
  */
 
-namespace VuFind\Ratings;
+namespace Finna\Ratings;
 
+use Finna\Db\Service\RatingsServiceInterface;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerInterface;
-use VuFind\Db\Service\RatingsServiceInterface;
 use VuFind\Record\ResourcePopulator;
 
 /**
@@ -54,7 +54,7 @@ class RatingsServiceFactory implements FactoryInterface
      * @param string             $name      Requested service name (unused)
      * @param array              $options   Extra options (unused)
      *
-     * @return FavoritesService
+     * @return mixed
      *
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */

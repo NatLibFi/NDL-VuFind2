@@ -204,11 +204,6 @@ class VerifyRecordLinks extends AbstractUtilCommand
         foreach ($batch as $current) {
             $comment = $current['comment'];
             $recordId = $current['recordId'];
-            // This preserves the comment-record links for a comment when all
-            // links point to non-existent records. Dangling links have no
-            // effect in the UI. If a record was temporarily unavailable and
-            // gets re-added to the index with the same ID, the comment is shown
-            // in the UI again.
             $recordIds = $allIds[$recordId] ?? [$recordId];
 
             $linkedRecordIds = [];

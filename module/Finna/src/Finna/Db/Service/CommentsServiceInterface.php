@@ -5,7 +5,7 @@
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2024-2025.
+ * Copyright (C) The National Library of Finland 2024-2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -105,14 +105,14 @@ interface CommentsServiceInterface extends \VuFind\Db\Service\CommentsServiceInt
     ): array;
 
     /**
-     * Change all matching comments to use the new resource ID instead of the old one (called when an ID changes).
+     * Link the comment to multiple records by creating finna_comments_record links.
      *
-     * @param int   $commentId Comment ID
-     * @param array $recordIds Record IDs
+     * @param int|CommentsEntityInterface $commentOrId Comment object or identifier
+     * @param array                       $recordIds   Record IDs
      *
      * @return void
      */
-    public function addRecordLinks(int $commentId, array $recordIds): void;
+    public function addRecordLinks(int|CommentsEntityInterface $commentOrId, array $recordIds): void;
 
     /**
      * Get a batch of entities.
