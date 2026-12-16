@@ -42,7 +42,7 @@ if (trim($contentHtml)):
 ?>
 <!-- START of: finna - Helpers/holding-callnumber.phtml -->
 <div class="location-link-text">
-  <?=$contentHtml?>
+  <span class="visually-hidden"><?=$this->transEsc('Call Number'); ?></span> <?=$contentHtml?>
 </div>
 <!-- END of: finna - Helpers/holding-callnumber.phtml -->
 <?php endif;

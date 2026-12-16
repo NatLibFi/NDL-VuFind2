@@ -108,9 +108,15 @@
   float: right;
 }
 
+/* Cart */
+.cart-item fieldset {
+  display: inline-block;
+}
+
 .cart-controls .btn {
   margin-bottom: 1em;
 }
+
 
 /* Site status bar */
 .site-status-bar {

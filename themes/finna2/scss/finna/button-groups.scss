@@ -33,8 +33,10 @@
     padding-bottom: 0.25rem;
     .btn {
       border: 1px solid $border-color;
-      background: $light;
-      color: $text-color;
+      &:not(.btn-danger) {
+        background: $light;
+        color: $text-color;
+      }
       padding: $padding-small-vertical $padding-base-horizontal;
       font-size: 0.9em;
       &:hover, &:focus {

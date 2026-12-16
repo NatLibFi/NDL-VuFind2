@@ -89,13 +89,14 @@ class SearchController extends \VuFind\Controller\SearchController
         ) {
             $filter = $params->parseDateRangeFilter($filter['value']);
             if (isset($filter['from']) && isset($filter['to'])) {
-                $range['values'] = [$filter['from'], $filter['to']];
+                [$from, $to] = $this->getDateRangeFieldValues($filter);
+                $range['values'] = [$from, $to];
                 $range['rangeType'] = $filter['type'];
-                if ($ticks[0] > $filter['from']) {
-                    $ticks[0] = $filter['from'];
+                if (null !== $from && $ticks[0] > $from) {
+                    $ticks[0] = $from;
                 }
-                if ($rangeEnd < $filter['to']) {
-                    $rangeEnd = $filter['to'];
+                if (null !== $to && $rangeEnd < $to) {
+                    $rangeEnd = $to;
                 }
             } else {
                 $range['values'] = [null, null];
@@ -112,6 +113,24 @@ class SearchController extends \VuFind\Controller\SearchController
 
         $view->daterange = [$range];
         return $view;
+    }
+
+    /**
+     * Get the values of the from and to year fields for a parsed date range filter.
+     *
+     * An open end is '*' in the filter, but the year fields only accept numbers, so
+     * it is returned as null (an empty field).
+     *
+     * @param array $filter Date range filter from parseDateRangeFilter()
+     *
+     * @return array [from, to]
+     */
+    protected function getDateRangeFieldValues(array $filter): array
+    {
+        return array_map(
+            fn ($value) => '*' === $value ? null : $value,
+            [$filter['from'], $filter['to']]
+        );
     }
 
     /**

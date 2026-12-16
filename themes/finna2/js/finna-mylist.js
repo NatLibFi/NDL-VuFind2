@@ -171,7 +171,7 @@ finna.myList = (function finnaMyList() {
     })
       .done(function onAddToListDone(/*data*/) {
         // Don't reload to avoid trouble with POST requests
-        location.href = String(location.href);
+        VuFind.refreshPage(true);
       })
       .fail(function onAddToListFail() {
         toggleErrorMessage(true);

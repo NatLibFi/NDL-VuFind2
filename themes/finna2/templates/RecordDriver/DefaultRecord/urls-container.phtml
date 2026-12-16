@@ -26,8 +26,8 @@
 ?>
 <div class="recordURLs local-available-online-record">
   <div class="fulltextField url-template hidden">
-    <a class="fulltext" href="HREF" target="_blank" aria-label="<?=$this->transEscAttr('external_online_link')?>">
-      <?=$this->icon('external-link') ?> DESC
+    <a class="fulltext icon-link" href="HREF" target="_blank" aria-label="<?=$this->transEscAttr('external_online_link')?>">
+      <?=$this->icon('external-link', 'icon-link__icon') ?> <span class="icon-link__label">DESC</span>
       <span class="online-source">SOURCE</span>
     </a>
     <?php if (!empty($url['part'])): ?>
