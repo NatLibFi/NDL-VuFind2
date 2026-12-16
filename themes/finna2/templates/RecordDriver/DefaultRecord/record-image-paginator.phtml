@@ -73,7 +73,7 @@
   $lightboxUrl = $this->url(
       'record-media',
       ['id' => urlencode($uniqueId)],
-      ['query' => ['index' => 0, 'sid' => $this->results?->getSearchId()]],
+      ['query' => ['activeTab' => 'images', 'index' => 0, 'sid' => $this->results?->getSearchId()]],
   );
 ?>
 

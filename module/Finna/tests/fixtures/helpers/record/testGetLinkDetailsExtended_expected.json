@@ -97,6 +97,32 @@
         "modelURLs": {
             "count": 0,
             "urls": []
+        },
+        "images": {
+            "count": 3,
+            "urls": [
+                {
+                    "urls": {
+                        "small": "https://test_url_1.tt/small.jpg",
+                        "medium": "https://test_url_1.tt/medium.jpg",
+                        "large": "https://test_url_1.tt/large.jpg"
+                    }
+                },
+                {
+                    "urls": {
+                        "small": "https://test_url_2.tt/small.jpg",
+                        "medium": "https://test_url_2.tt/medium.jpg",
+                        "large": "https://test_url_2.tt/large.jpg"
+                    }
+                },
+                {
+                    "urls": {
+                        "small": "https://test_url_3.tt/small.jpg",
+                        "medium": "https://test_url_3.tt/medium.jpg",
+                        "large": "https://test_url_3.tt/large.jpg"
+                    }
+                }
+            ]
         }
     },
     "has no urls": {
@@ -125,6 +151,10 @@
             "urls": []
         },
         "modelURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "images": {
             "count": 0,
             "urls": []
         }
@@ -210,6 +240,10 @@
         "modelURLs": {
             "count": 0,
             "urls": []
+        },
+        "images": {
+            "count": 0,
+            "urls": []
         }
     },
     "has no other urls": {
@@ -274,6 +308,10 @@
             ]
         },
         "modelURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "images": {
             "count": 0,
             "urls": []
         }
@@ -349,6 +387,10 @@
             ]
         },
         "modelURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "images": {
             "count": 0,
             "urls": []
         }
@@ -449,6 +491,10 @@
         "modelURLs": {
             "count": 0,
             "urls": []
+        },
+        "images": {
+            "count": 0,
+            "urls": []
         }
     },
     "URL deduplication": {
@@ -495,6 +541,48 @@
             "urls": []
         },
         "modelURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "images": {
+            "count": 0,
+            "urls": []
+        }
+    },
+    "Has image popup zoom enabled and large image layout": {
+        "onlineURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "otherURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "mergedURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "videoURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "audioURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "iiifManifests": {
+            "count": 1,
+            "urls": [
+                {
+                    "url": "https://IIIFManifest-unique.123"
+                }
+            ]
+        },
+        "modelURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "images": {
             "count": 0,
             "urls": []
         }

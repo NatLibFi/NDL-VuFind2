@@ -2,14 +2,13 @@
   $linkDetails = $this->record($this->driver)->getLinkDetailsExtended();
   $navigation = [];
   $content = [];
-  $active = true;
   foreach ($linkDetails as $name => $links) {
     if (!$links['count'] || !in_array($name, ['videoURLs', 'audioURLs', 'modelURLs', 'iiifManifests', 'images'])) {
       continue;
     }
     $navTab = [
-      'active' => $active,
-      'ariaCurrent' => $active,
+      'active' => $this->activeTab === $name,
+      'ariaCurrent' => $this->activeTab === $name,
       'description' => 'Presentations of ' . $name,
       'label' => $name,
       'link' => '#record-presentation-' . $name,
@@ -18,8 +17,8 @@
         'data-bs-toggle' => 'tab',
       ],
     ];
-    $navContent = $this->render("record/mediatabs/$name.phtml", [$name => $links, 'driver' => $this->driver]);
-    $active = false;
+    $navContent = $this->render("record/mediatabs/$name.phtml", [$name => $links, 'driver' => $this->driver, 'index' => $this->index]);
+
     $navigation[] = [
       'tab' => $navTab,
       'content' => $navContent,

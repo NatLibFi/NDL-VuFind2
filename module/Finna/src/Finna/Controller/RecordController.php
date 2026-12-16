@@ -937,10 +937,9 @@ class RecordController extends \VuFind\Controller\RecordController implements Lo
                     ? $scrollData = $this->resultScroller()->getScrollData($this->loadRecord())
                     : null;
 
-        // Modify current image index to a format for tify-viewer
-        $pages = [$index];
+        $activeTab = $this->params()->fromQuery('mediaTab', 'images');
         return $this
-            ->createViewModel(compact('index', 'format', 'scrollData', 'pages'))
+            ->createViewModel(compact('index', 'format', 'scrollData', 'index', 'activeTab'))
             ->setTemplate('record/media');
     }
 }

@@ -1,0 +1,42 @@
+.vc-finna-scrollable-images {
+  .images {
+    height: 400px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 4 / 3;
+    .display-image {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+  .paginator {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    min-width: 100%;
+    .btn {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 64px;
+        height: 64px;
+        width: 64px;
+        &.active {
+            border: 2px solid #000;
+        }
+        .thumbnail {
+            max-width: 64px;
+            max-height: 64px;
+            padding: 0.2rem;
+            height: auto;
+            display: block;
+            flex: 0 0 64px;
+        }
+    }
+  }
+}
