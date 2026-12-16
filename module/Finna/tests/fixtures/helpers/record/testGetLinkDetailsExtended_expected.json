@@ -643,6 +643,14 @@
         "iiifManifests": {
             "count": 0,
             "urls": []
+        },
+        "modelURLs": {
+            "count": 0,
+            "urls": []
+        },
+        "images": {
+            "count": 0,
+            "urls": []
         }
     }
 }
