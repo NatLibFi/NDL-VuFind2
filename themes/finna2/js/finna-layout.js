@@ -211,6 +211,36 @@ finna.layout = (function finnaLayout() {
   }
 
   /**
+   * Move focus to the info after selecting an organisation 
+   */
+  function moveFocusToInfoOnMapPage() {
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.jump-to-info')) {
+        return;
+      }
+      const focus = (el) => {
+        el.tabIndex = -1;
+        el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        el.focus({ preventScroll: true });
+        setTimeout(() => el.removeAttribute('tabindex'), 700);
+      };
+      const el = document.getElementById('map-info');
+      if (el) {
+        focus(el);
+        return;
+      }
+      const obs = new MutationObserver(() => {
+        const found = document.getElementById('map-info');
+        if (found) {
+          obs.disconnect();
+          focus(found);
+        }
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    });
+  }
+
+  /**
    * Set scroll links
    */
   function initScrollLinks() {
@@ -1152,6 +1182,7 @@ finna.layout = (function finnaLayout() {
       initHelpTabs();
       initPrintTriggers();
       initSelectAllButtonListeners();
+      moveFocusToInfoOnMapPage();
       initOffcanvas();
       initMobileNavBtnAnimation();
     },
