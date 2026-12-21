@@ -89,7 +89,7 @@
     ?>
     <li<?=$buttonLiAttributes?>>
       <<?= $buttonElem ?><?=$buttonAttributes?>>
-        <?=$this->transEsc($tab['description'])?><?php if (isset($tab['icon'])): ?><?=$this->icon($tab['icon']['name'], $tab['icon']['class'] ?? null)?><?php endif; ?>
+        <span class="description"><?=$this->transEsc($tab['description'])?></span><?php if (isset($tab['icon'])): ?> <?=$this->icon($tab['icon']['name'], $tab['icon']['class'] ?? null)?><?php endif; ?>
         <?php if (isset($tab['count'])): ?> (<span class="count"><?=$this->escapeHtml($tab['count']) ?></span>)<?php endif; ?>
         <i class="icon"></i>
       </<?= $buttonElem ?>>

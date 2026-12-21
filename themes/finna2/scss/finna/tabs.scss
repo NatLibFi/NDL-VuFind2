@@ -145,6 +145,14 @@
     flex: 1 0;
     display: flex;
     justify-content: end;
+    .details-tab-button {
+      .description {
+        display: none;
+      }
+      .icon {
+        display: inline-block;
+      }
+    }
   }
 }
 
