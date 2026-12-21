@@ -70,8 +70,8 @@ finna.scrollableList = (function finnaScrollableList() {
         link.parentElement.classList.add("active");
         updateTabIndexes(link);
 
-        link.scrollIntoView({ behavior: "smooth", inline: "center" });
         link.focus({ preventScroll: true });
+        link.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
       }
 
       // Intersection Observer for prev/next buttons
@@ -96,9 +96,11 @@ finna.scrollableList = (function finnaScrollableList() {
       list.addEventListener("keydown", (e) => {
         const idx = Array.from(links).indexOf(document.activeElement);
         if (e.key === "ArrowRight" && links[idx + 1]) {
+          e.preventDefault();
           activate(links[idx + 1]);
         }
         if (e.key === "ArrowLeft" && links[idx - 1]) {
+          e.preventDefault();
           activate(links[idx - 1]);
         }
       });

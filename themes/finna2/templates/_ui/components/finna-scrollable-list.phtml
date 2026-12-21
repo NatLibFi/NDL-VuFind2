@@ -37,7 +37,7 @@
         <li class="list-scrollable__list-item js-list-item scrollable-list-item">
           <?php $__type = $__item['type'] ?? 'link'; ?>
           <?php if ($__type === 'dropdown'): ?>
-            <a class="dropdown-toggle icon-link" data-bs-toggle="dropdown" href="#" role="button">
+            <a class="dropdown-toggle icon-link js-list-link" data-bs-toggle="dropdown" href="#" role="button">
               <?php if (isset($__item['icon'])): ?>
                 <?= $this->icon($__item['icon'], 'icon-link__icon') ?>
               <?php elseif (isset($__item['iconElement'])): ?>
@@ -61,7 +61,7 @@
               <?php endforeach; ?>
             </ul>
           <?php else: ?>
-            <a class="icon-link" href="<?=$this->escapeHtmlAttr(html_entity_decode($__item['href'] ?? '')) ?>" <?php if (isset($__item['target'])): ?>target="<?=$this->escapeHtmlAttr($__item['target']) ?>"<?php endif;?>>
+            <a class="icon-link js-list-link" href="<?=$this->escapeHtmlAttr(html_entity_decode($__item['href'] ?? '')) ?>" <?php if (isset($__item['target'])): ?>target="<?=$this->escapeHtmlAttr($__item['target']) ?>"<?php endif;?>>
               <?php if (isset($__item['icon'])): ?>
                 <?= $this->icon($__item['icon'], 'icon-link__icon') ?>
               <?php elseif (isset($__item['iconElement'])): ?>
