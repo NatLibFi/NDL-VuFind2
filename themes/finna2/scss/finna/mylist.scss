@@ -244,7 +244,6 @@
     margin-left: 0.3em;
   }
 }
-
 // MyResearch bulkActionButtons
 .bulk-action-buttons-row {
   margin-left: 0.7em;
@@ -268,21 +267,30 @@
       }
     }
   }
+  .bulkActionButtons label {
+    display: contents;
+  }
   .selection-controls-bar {
-    padding: 0.3em 0em;
+    margin: 0;
     li {
-      display: inline-block;
+      display: inline-flex;
       &.bulk-checkbox {
         padding-inline-end: 1rem;
+        display: inline-flex;
+        gap: 0.3rem;
       }
+      
     }
     // Like .bulkActionButtons .btn-group .btn
-    .clear-selection {
-      @extend .btn, .btn-outline-dark;
-      background: $light;
-      font-size: 0.9em;
-      padding: $padding-small-vertical $padding-base-horizontal;
-    }
+  }
+  .clear-selection {
+    @extend .btn, .btn-outline-dark;
+    background: $light;
+    font-size: 0.9em;
+    // padding: $padding-small-vertical $padding-base-horizontal;
+    padding-inline: 16px;
+    margin-left: auto;
+    margin-right: 0em;
   }
 }
 @include media-breakpoint-down(sm) {
