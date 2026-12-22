@@ -428,6 +428,8 @@ $config = [
             // FinnaCodeSets with a cache that uses global defaults for caches from config.ini.
             'FinnaCodeSetsDefaults' => 'Finna\RecordDriver\CodeSetsDefaultsFactory',
 
+            \FinnaSearch\Service::class => \Finna\Service\SearchServiceFactory::class,
+
             // Factory overrides for non-Finna classes:
             'VuFind\Config\PathResolver' => 'Finna\Config\PathResolverFactory',
 
@@ -456,6 +458,8 @@ $config = [
             'VuFind\RecordTab\TabManager' => 'Finna\RecordTab\TabManager',
             'VuFind\Role\PermissionManager' => 'Finna\Role\PermissionManager',
             'VuFind\Search\Solr\HierarchicalFacetHelper' => 'Finna\Search\Solr\HierarchicalFacetHelper',
+
+            \VuFindSearch\Service::class => \FinnaSearch\Service::class,
 
             'Wayfinder' => 'Finna\Wayfinder\WayfinderService',
         ],
