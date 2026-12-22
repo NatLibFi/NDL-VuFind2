@@ -74,7 +74,8 @@ class SearchServiceFactory implements FactoryInterface
         return new $requestedName(
             new EventManager($container->get('SharedEventManager')),
             new \Laminas\Session\Container('SessionState', $container->get(SessionManager::class)),
-            $container->get(ConfigManager::class)->getConfigArray('config')
+            $container->get(ConfigManager::class)->getConfigArray('config'),
+            PHP_SAPI !== 'cli' ? $container->get('Application') : null,
         );
     }
 }
