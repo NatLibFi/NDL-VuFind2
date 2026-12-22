@@ -41,7 +41,6 @@ use VuFindSearch\Command\RetrieveBatchCommand;
 use VuFindSearch\Command\RetrieveCommand;
 use VuFindSearch\Command\SearchCommand;
 use VuFindSearch\Command\SimilarCommand;
-use VuFindSearch\Command\TermsCommand;
 
 /**
  * Search service.
