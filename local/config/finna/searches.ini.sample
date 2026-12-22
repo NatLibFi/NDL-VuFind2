@@ -824,6 +824,8 @@ lang[] = "eng"
 ; If the MoreLikeThis handler is used, this setting can be used to exclude other
 ; versions of the record from similar records. Default is false.
 ;excludeOtherVersions = true
+; Maximum number of search terms to include a query. Default is 15.
+;termLimit = 15
 
 ; This section defines settings used to fetch different expressions (versions)
 [WorkExpressions]
