@@ -31,8 +31,10 @@ namespace FinnaSearch;
 
 use Finna\Exception\TooSoonException;
 use Laminas\EventManager\EventManagerInterface;
+use Laminas\Mvc\Application;
 use Laminas\Session\Container;
 use Psr\Log\LoggerAwareInterface;
+use VuFind\Controller\OaiController;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\I18n\Translator\TranslatorAwareTrait;
 use VuFind\Log\LoggerAwareTrait;
@@ -62,6 +64,7 @@ class Service extends \VuFindSearch\Service implements LoggerAwareInterface, Tra
      * @param ?EventManagerInterface $events       Event manager (optional)
      * @param ?Container             $sessionState Session state container (optional)
      * @param array                  $config       VuFind configuration
+     * @param ?Application           $application  Application
      *
      * @return void
      */
@@ -69,6 +72,7 @@ class Service extends \VuFindSearch\Service implements LoggerAwareInterface, Tra
         ?EventManagerInterface $events = null,
         protected ?Container $sessionState = null,
         protected array $config = [],
+        protected ?Application $application = null,
     ) {
         parent::__construct($events);
     }
@@ -111,13 +115,8 @@ class Service extends \VuFindSearch\Service implements LoggerAwareInterface, Tra
         }
 
         // Skip OAI-PMH:
-        if ($command instanceof SearchCommand) {
-            $args = $command->getArguments();
-            if ($params = $args[3] ?? null) {
-                if ($params->get('cursorMark')) {
-                    return;
-                }
-            }
+        if ($this->application?->getMvcEvent()?->getTarget() instanceof OaiController) {
+            return;
         }
 
         if ($minimumSessionAge = (int)($this->config['Search']['sessionMinimumAge'] ?? 0)) {
