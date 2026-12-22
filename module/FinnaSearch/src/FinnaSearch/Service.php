@@ -37,6 +37,8 @@ use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\I18n\Translator\TranslatorAwareTrait;
 use VuFind\Log\LoggerAwareTrait;
 use VuFindSearch\Command\CommandInterface;
+use VuFindSearch\Command\RetrieveBatchCommand;
+use VuFindSearch\Command\RetrieveCommand;
 use VuFindSearch\Command\SearchCommand;
 use VuFindSearch\Command\SimilarCommand;
 use VuFindSearch\Command\TermsCommand;
@@ -103,6 +105,8 @@ class Service extends \VuFindSearch\Service implements LoggerAwareInterface, Tra
         if (
             !($command instanceof SearchCommand)
             && !($command instanceof SimilarCommand)
+            && !($command instanceof RetrieveBatchCommand)
+            && !($command instanceof RetrieveCommand)
         ) {
             return;
         }
@@ -120,7 +124,7 @@ class Service extends \VuFindSearch\Service implements LoggerAwareInterface, Tra
         if ($minimumSessionAge = (int)($this->config['Search']['sessionMinimumAge'] ?? 0)) {
             $sessionAge = time() - $sessionStartTime;
             if ($sessionAge < $minimumSessionAge) {
-                $this->logWarning('Command invoked too soon');
+                $this->logWarning('Command invoked too soon: ' . ($command::class));
                 throw new TooSoonException(
                     $this->translate(
                         'interval_captcha_not_passed',
