@@ -33,6 +33,7 @@
     }
   }
   .more-less-btn-wrapper {
+    container-type: inline-size;
     .icon + span {
       padding-left: ($spacer * 0.25);
     }
@@ -390,6 +391,13 @@
   }
 }
 @include media-breakpoint-down(lg) {
+  .icon + span {
+    display: inline-block;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  } 
   .geographic-facet .map-controls {
     a.map-control,
     a.user-location-filter {
