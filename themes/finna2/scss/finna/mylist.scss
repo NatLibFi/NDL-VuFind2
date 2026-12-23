@@ -287,10 +287,14 @@
     @extend .btn, .btn-outline-dark;
     background: $light;
     font-size: 0.9em;
-    // padding: $padding-small-vertical $padding-base-horizontal;
     padding-inline: 16px;
-    margin-left: auto;
     margin-right: 0em;
+    margin-left: none;
+    margin-top: 0.3em;
+    @include media-breakpoint-up(lg) {
+      margin-left: auto;
+      margin-top: 0;
+    }
   }
 }
 @include media-breakpoint-down(sm) {
