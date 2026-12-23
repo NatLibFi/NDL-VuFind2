@@ -1,0 +1,60 @@
+<?php
+  $id = uniqid('finna-scrollable-images-');
+  $divAttrs = [
+    'class' => trim(($this->class ?? '') . ' ' . $this->_componentClass),
+    'id' => $id,
+  ];
+  $images = $this->images ?? [];
+  $activeIndex = $this->index ?? 0;
+?>
+<div<?= $this->htmlAttributes($divAttrs); ?>>
+  <div class="images" style="aspect-ratio: 4 / 3;width: 100%;">
+    <?php
+      $image = $images[$activeIndex]['urls']['large'] ?? '';
+      if (!$image) {
+        $image = $images[0]['urls']['large'] ?? '';
+        $activeIndex = 0;
+      }
+    ?>
+    <p class="spinner-container d-none"><?=$this->icon('spinner') ?> <?=$this->transEsc('loading_ellipsis')?></p>
+      <?php
+        $imgAttrs = [
+          'class' => 'display-image',
+          'data-src' => $image,
+          'style' => 'max-height: 100%;',
+          'max-width' => '100%',
+        ];
+      ?>
+      <img<?= $this->htmlAttributes($imgAttrs); ?>>
+  </div>
+  <?php if (count($images) > 1): ?>
+    <div class="paginator">
+        <?php foreach ($images as $index => $data): ?>
+          <?php
+            $urls = $data['urls'] ?? [];
+            $btnAttrs = [
+              'class' => 'btn p-0 border-0 flex-grow-0 flex-shrink-0 me-2' . ((string)$index === (string)$activeIndex ? ' active' : ''),
+              'type' => 'button',
+              'style' => 'width:64px;',
+              'data-index' => $index,
+              'data-large' => $urls['large'] ?? '',
+            ];
+          ?>
+          <button<?= $this->htmlAttributes($btnAttrs); ?>>
+              <img class="thumbnail" data-src="<?=$urls['small']?>">
+          </button>
+        <?php endforeach; ?>
+    </div>
+    <div class="page-indicator d-flex justify-content-start align-items-center mb-2">
+      <span class="current-page"><?= $activeIndex + 1 ?></span> / <span class="total-pages"><?= count($images) ?></span>
+    </div>
+  <?php endif; ?>
+</div>
+<?php
+$script = <<<JS
+                finna.scriptLoader.load({'finna-scrollable-images': 'components/finna-scrollable-images.js'}, function() {
+                  finna.scrollableImages.initComponent('{$id}');
+                });
+              JS;
+?>
+<?= $this->assetManager()->outputInlineScriptString($script); ?>

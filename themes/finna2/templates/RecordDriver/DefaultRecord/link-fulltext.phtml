@@ -1,5 +1,10 @@
 <!-- START of: finna - RecordDriver/DefaultRecord/link-fulltext.phtml -->
 <?php
+  $externalIconMap = [
+    'Database Guide' => 'database-info',
+    'Database Interface' => 'database-browse',
+  ];
+
   $linkId = uniqid('fulltext_link_');
   $linkDescription = trim($this->desc);
   $icon = $this->icon ?? 'external-link';
@@ -7,11 +12,6 @@
   $isDownloadLink = in_array($this->linkType, ['download', 'proxy-link']);
   $displaySource = $this->displaySource ?? false;
   $source = $this->source ?? '';
-
-  $externalIconMap = [
-    'Database Guide' => 'database-info',
-    'Database Interface' => 'database-browse',
-  ];
 
   // Build the link into a variable to avoid extra whitespaces
   if ($this->linkType === 'proxy-link') {

@@ -29,12 +29,20 @@
 
 namespace FinnaTest\View\Helper\Root;
 
+use Finna\Form\Form;
+use Finna\RecordTab\TabManager;
+use Finna\Search\Solr\AuthorityHelper;
+use Finna\Service\UserPreferenceService;
 use Finna\View\Helper\Root\Record;
+use Finna\View\Helper\Root\RecordImage;
 use Finna\View\Helper\Root\RecordLinker;
 use Finna\View\Helper\Root\TruncateUrl;
 use Laminas\View\Renderer\PhpRenderer;
 use PHPUnit\Framework\MockObject\MockObject;
+use VuFind\Config\Config;
+use VuFind\Record\Loader;
 use VuFind\RecordDriver\DefaultRecord;
+use VuFind\Tags\TagsService;
 use VuFind\View\Helper\Root\Context;
 use VuFind\View\Helper\Root\OpenUrl;
 use VuFind\View\Helper\Root\Url;
@@ -72,10 +80,18 @@ class RecordTest extends \PHPUnit\Framework\TestCase
                 $testData['mergedData'],
                 $testData['iiifManifests'],
                 $testData['accessRestrictions'] ?? [],
+                $testData['images'] ?? [],
             );
             $recordHelper = $this->getRecordHelper(
                 true,
-                $testData['urls']
+                $testData['urls'],
+                $testData['images'] ?? [],
+                $testData['config'] ?? [
+                    'Content' => [
+                        'enableImagePopupZoom' => false,
+                        'zoomFormats' => ['marc'],
+                    ],
+                ],
             );
             $expected = $expectedData[$message];
             $message = "getLinkDetails: $message";
@@ -92,6 +108,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      * @param array $mergedData         Response for function getMergedRecordData
      * @param array $iiifManifests      Response for function getIiifManifests
      * @param array $accessRestrictions Response for function getAccessRestrictionsForLinks
+     * @param array $images             Response for function getAllImages
      *
      * @return MockObject
      */
@@ -99,13 +116,18 @@ class RecordTest extends \PHPUnit\Framework\TestCase
         array $onlineURLs,
         array $mergedData,
         array $iiifManifests,
-        array $accessRestrictions
+        array $accessRestrictions,
+        array $images,
     ): MockObject {
         $tryMethodMap = [
             ['getOnlineURLs', [], [], $onlineURLs],
             ['getMergedRecordData', [], [], $mergedData],
             ['getIiifManifests', [], [], $iiifManifests],
             ['getAccessRestrictionsForLinks', $accessRestrictions],
+            ['getRecordFormat', 'lido'],
+            ['getFormats', ['0/Image/']],
+            ['getAllImages', [true], $images],
+            ['getAllImages', [false], $images],
         ];
         $driver = $this->createMock(DefaultRecord::class);
         $driver->method('tryMethod')->willReturnMap($tryMethodMap);
@@ -118,22 +140,34 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool  $openUrlActive  Is the openUrl active?
      * @param array $getLinkDetails Result for Record helpers function getLinkDetails
+     * @param array $images         Result for Record Image helpers function getAllImagesAsCoverLinks
+     * @param array $config         Main configuration
      *
      * @return MockObject
      */
     protected function getRecordHelper(
         bool $openUrlActive = true,
         array $getLinkDetails = [],
+        array $images = [],
+        array $config = [],
     ): MockObject {
+        $recordImageHelper = $this->createPartialMock(RecordImage::class, ['__invoke', 'getAllImagesAsCoverLinks']);
+        $recordImageHelper->method('getAllImagesAsCoverLinks')->willReturn($images);
+
         $openURLPlugin = $this->createPartialMock(OpenUrl::class, ['__invoke', 'isActive']);
-        $openURLPlugin->method('isActive')->willReturn(true);
+        $openURLPlugin->method('isActive')->willReturn($openUrlActive);
         $openURLPlugin->expects($this->once())->method('__invoke')->willReturn($openURLPlugin);
 
         $contextHelper = $this->createPartialMock(Context::class, ['__invoke']);
 
         $truncateUrlPlugin = new TruncateUrl();
 
-        $recordLinkerPlugin = $this->createPartialMock(RecordLinker::class, []);
+        $recordLinkerPlugin = $this->createPartialMock(RecordLinker::class, ['getGeneratedIiifManifestUrl']);
+        $recordLinkerPlugin->method('getGeneratedIiifManifestUrl')->willReturnCallback(
+            function ($driver): string {
+                return 'https://IIIFManifest-' . $driver->getUniqueID();
+            }
+        );
 
         $urlPlugin = $this->createPartialMock(Url::class, ['__invoke']);
         $urlPlugin->method('__invoke')->willReturnCallback(
@@ -150,10 +184,23 @@ class RecordTest extends \PHPUnit\Framework\TestCase
         ];
         $viewMock = $this->createMock(PhpRenderer::class);
         $viewMock->method('plugin')->willReturnMap($pluginMap);
+        $config = new Config($config);
 
         $recordHelper = $this->getMockBuilder(Record::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods(['getLinkDetails', 'getView'])->getMock();
+            ->setConstructorArgs([
+                $this->createMock(TagsService::class),
+                $config,
+                $this->createMock(Loader::class),
+                $recordImageHelper,
+                $this->createMock(AuthorityHelper::class),
+                $urlPlugin,
+                $recordLinkerPlugin,
+                $this->createMock(TabManager::class),
+                $this->createMock(Form::class),
+                $this->createMock(UserPreferenceService::class),
+                function (): void {
+                },
+            ])->onlyMethods(['getLinkDetails', 'getView'])->getMock();
 
         $recordHelper->method('getLinkDetails')->willReturn($getLinkDetails);
         $recordHelper->method('getView')->willReturn($viewMock);

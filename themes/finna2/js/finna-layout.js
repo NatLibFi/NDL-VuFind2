@@ -1,4 +1,4 @@
-/*global VuFind, videojs, finna, priorityNav, bootstrap, unwrapJQuery, Popper */
+/*global VuFind, finna, priorityNav, bootstrap, unwrapJQuery, Popper */
 finna.layout = (function finnaLayout() {
   /**
    * Initialize a throttled resize listener
@@ -745,57 +745,25 @@ finna.layout = (function finnaLayout() {
   }
 
   /**
-   * Initialize audio buttons
+   * Init model viewer buttons
    */
-  function initAudioButtons() {
-    var scripts = {
-      'videojs': 'vendor/video.min.js',
-    };
-    var subScripts = {
-      'videojs-hotkeys': 'vendor/videojs.hotkeys.min.js',
-      'videojs-quality': 'vendor/videojs-contrib-quality-levels.js',
-      'videojs-airplay': 'vendor/silvermine-videojs-airplay.min.js',
-    };
-    $('.audio-accordion .audio-item-wrapper').each(function initAudioPlayer() {
-      var self = $(this);
-      var play = self.find('.play');
-      var source = self.find('source');
-      play.one('click', function onPlay() {
-        finna.scriptLoader.load(
-          scripts,
-          () => {
-            finna.scriptLoader.load(
-              subScripts,
-              function onVideoJsLoaded() {
-                self.find('.audio-player-wrapper').removeClass('hide');
-                var audio = self.find('audio');
-                audio.removeClass('hide').addClass('video-js');
-                source.attr('src', source.data('src'));
-                videojs(
-                  audio.attr('id'),
-                  { controlBar: { volumePanel: false, muteToggle: false } },
-                  function onVideoJsInited() {}
-                );
-                play.remove();
-                self.find('.vjs-play-control').focus();
-              }
-            );
-          }
-        );
+  function initModelButtons() {
+    const modelViewer = document.getElementById('model-viewer');
+    let firstSrc = '';
+    document.querySelectorAll('.model-button:not(.done)').forEach((button) => {
+      let src = `${VuFind.path}/AJAX/JSON?${button.dataset.params}`;
+      button.addEventListener('click', (/*e*/) => {
+        document.getElementById('model-viewer').setAttribute('src', src);
       });
-      play.on('keydown', function onKeyDown(e) {
-        if (e.which === 13 || e.which === 32) {
-          e.preventDefault();
-          play.trigger('click');
-        }
-      });
-    });
-    $('finna-video').on('keydown', function onKeyDown(e) {
-      if (e.which === 13 || e.which === 32) {
-        e.preventDefault();
-        $(this).trigger('click');
+      if (!firstSrc) {
+        firstSrc = src;
       }
     });
+
+    modelViewer.src = firstSrc;
+    modelViewer.texture = `${VuFind.path}/themes/finna2/images/`;
+    modelViewer.scripts = `${VuFind.path}/themes/finna2/js/vendor/`;
+
   }
 
   /**
@@ -1145,7 +1113,6 @@ finna.layout = (function finnaLayout() {
       initLightboxLogin();
       initOrganisationInfoWidgets();
       initOrganisationPageLinks();
-      initAudioButtons();
       initPriorityNav();
       setImagePaginatorTranslations();
       initImagePaginators();
@@ -1155,6 +1122,7 @@ finna.layout = (function finnaLayout() {
       initOffcanvas();
       initMobileNavBtnAnimation();
     },
+    initModelButtons: initModelButtons,
     showPostLoginLightbox: showPostLoginLightbox
   };
 

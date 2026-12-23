@@ -75,6 +75,29 @@
                 {
                     "url": "https://someiiif.ti/filepath_here"
                 }
+            ],
+            "images": [
+                {
+                    "urls": {
+                        "small": "https://test_url_1.tt/small.jpg",
+                        "medium": "https://test_url_1.tt/medium.jpg",
+                        "large": "https://test_url_1.tt/large.jpg"
+                    }
+                },
+                {
+                    "urls": {
+                        "small": "https://test_url_2.tt/small.jpg",
+                        "medium": "https://test_url_2.tt/medium.jpg",
+                        "large": "https://test_url_2.tt/large.jpg"
+                    }
+                },
+                {
+                    "urls": {
+                        "small": "https://test_url_3.tt/small.jpg",
+                        "medium": "https://test_url_3.tt/medium.jpg",
+                        "large": "https://test_url_3.tt/large.jpg"
+                    }
+                }
             ]
         }
     ,
@@ -366,6 +389,35 @@
         },
         "iiifManifests": [],
         "accessRestrictions": {}
+    },
+    "Has image popup zoom enabled and large image layout": {
+        "onlineURLs": [],
+        "urls": [],
+        "mergedData": {},
+        "iiifManifests": [],
+        "images": [
+            {
+                "urls": {
+                    "small": "https://test_url_1.tt/small.jpg",
+                    "medium": "https://test_url_1.tt/medium.jpg",
+                    "large": "https://test_url_1.tt/large.jpg"
+                }
+            },
+            {
+                "urls": {
+                    "small": "https://test_url_2.tt/small.jpg",
+                    "medium": "https://test_url_2.tt/medium.jpg",
+                    "large": "https://test_url_2.tt/large.jpg"
+                }
+            }
+        ],
+        "accessRestrictions": {},
+        "config": {
+            "Content": {
+                "enableImagePopupZoom": true,
+                "zoomFormats": "lido:marc"
+            }
+        }
     },
     "other urls come after video and audio urls": {
         "onlineURLs": [],
