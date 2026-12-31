@@ -199,43 +199,34 @@ header {
         padding-right: 1.5rem;
         color: $primary;
       }
-      .card-name span {
+      .card-links {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        border-bottom: 1px solid $dropdown-divider-bg;
+        a {
+          padding: 3px 0px 3px 5px;
+          color: $text-color;
+        }
+      }
+      .card-name {
         display: inline-flex;
         align-items: center;
         line-height: 1.5;
       }
-      > a,
-      .barcode-container {
-        display: flex;
-        border-bottom: 1px solid $dropdown-divider-bg;
-        color: $text-color;
-        &.card-name {
-          flex: 1;
-        }
-        span {
-          padding: 3px 0px;
-        }
+      a .card-name:hover {
+        text-decoration: underline;
       }
       .barcode-container {
         display: flex;
-        align-items: center;
-        height: auto;
-        a {
-          justify-content: center;
-        }
         .barcode-icon {
-          margin-left: 0;
-          color: $text-color;
           font-size: $font-size-icon-large;
         }
       }
     }
-    > :last-child a,
-    > :last-child .barcode-container {
+    > :last-child .card-links {
       border-bottom: none;
-    }
-    > a {
-      justify-content: left;
     }
   }
 }

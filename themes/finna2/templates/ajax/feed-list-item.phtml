@@ -2,6 +2,10 @@
 <?php
   $hasIcon = !empty($item['icon']['name']);
   $hasImg = !empty($item['image']['url']);
+  $displayFullDate ??= false;
+  $featured ??= false;
+  $first ??= false;
+  $useDescription ??= false;
   $hasPositionedDate = !$featured && !$displayFullDate && isset($item['date']);
 ?>
 <?php if ($hasImg && (!$featured || $featured && $first)): ?>

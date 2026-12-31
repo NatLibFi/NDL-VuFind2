@@ -82,6 +82,13 @@ class SimilarBuilder extends \VuFindSearch\Backend\Solr\SimilarBuilder
     protected $count = 5;
 
     /**
+     * Maximum number of terms to include in the search.
+     *
+     * @var int
+     */
+    protected $termLimit = 15;
+
+    /**
      * Boost multiplier for full string match when using the MoreLikeThis Handler.
      *
      * @var string
@@ -130,6 +137,9 @@ class SimilarBuilder extends \VuFindSearch\Backend\Solr\SimilarBuilder
             }
             if (isset($mlt->count)) {
                 $this->count = $mlt->count;
+            }
+            if (isset($mlt->termLimit)) {
+                $this->termLimit = $mlt->termLimit;
             }
             if (isset($mlt->fullMatchBoostMultiplier)) {
                 $this->fullMatchBoostMultiplier = $mlt->fullMatchBoostMultiplier;
@@ -198,7 +208,7 @@ class SimilarBuilder extends \VuFindSearch\Backend\Solr\SimilarBuilder
                     }
                     $escaped = addcslashes($value, $this->escapedChars);
                     $query[] = "$field:($escaped)^$boostValue";
-                    if (++$count > 15) {
+                    if (++$count > $this->termLimit) {
                         break;
                     }
                 }

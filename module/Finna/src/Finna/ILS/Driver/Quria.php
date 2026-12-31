@@ -2021,7 +2021,7 @@ class Quria extends AxiellWebServices
      */
     public function renewMyItems($renewDetails)
     {
-        $results = ['blocks' => [], 'details' => []];
+        $results = ['details' => []];
 
         $username = $renewDetails['patron']['cat_username'];
         $password = $renewDetails['patron']['cat_password'];

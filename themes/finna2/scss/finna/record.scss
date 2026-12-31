@@ -85,6 +85,9 @@
     margin: 0px 0px 10px;
     > a {
       display: block;
+      .icon-link__label {
+        display: inline-block;
+      }
     }
     .truncate-field.truncate-done {
       width: 100%;
@@ -219,6 +222,7 @@
 }
 .fulltextField {
   > a {
+    padding-right: 0.25rem;
     font-size: $font-size-small;
   }
   .copyright-wrapper {

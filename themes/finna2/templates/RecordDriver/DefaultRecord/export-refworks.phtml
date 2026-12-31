@@ -61,7 +61,7 @@ if (!empty($containerTitle)) {
     }
 }
 
-$recordFormat = $this->driver->getRecordFormat();
+$recordFormat = $this->driver->tryMethod('getRecordFormat');
 if ($this->driver->getHierarchyType()) {
     if ($recordFormat === 'ead3') {
         if ($archiveAuthors = $this->driver->tryMethod('getAuthorsWithoutRoleHeadings')) {

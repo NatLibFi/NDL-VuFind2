@@ -428,6 +428,8 @@ $config = [
             // FinnaCodeSets with a cache that uses global defaults for caches from config.ini.
             'FinnaCodeSetsDefaults' => 'Finna\RecordDriver\CodeSetsDefaultsFactory',
 
+            \FinnaSearch\Service::class => \Finna\Service\SearchServiceFactory::class,
+
             // Factory overrides for non-Finna classes:
             'VuFind\Config\PathResolver' => 'Finna\Config\PathResolverFactory',
 
@@ -456,6 +458,8 @@ $config = [
             'VuFind\RecordTab\TabManager' => 'Finna\RecordTab\TabManager',
             'VuFind\Role\PermissionManager' => 'Finna\Role\PermissionManager',
             'VuFind\Search\Solr\HierarchicalFacetHelper' => 'Finna\Search\Solr\HierarchicalFacetHelper',
+
+            \VuFindSearch\Service::class => \FinnaSearch\Service::class,
 
             'Wayfinder' => 'Finna\Wayfinder\WayfinderService',
         ],
@@ -527,6 +531,7 @@ $config = [
                         'Finna\AjaxHandler\GetRecordInfoByAuthorityFactory',
                     'Finna\AjaxHandler\GetRecordSeries' =>
                         'Finna\AjaxHandler\GetRecordSeriesFactory',
+                    \Finna\AjaxHandler\GetRecordVersions::class => \VuFind\AjaxHandler\GetRecordVersionsFactory::class,
                     'Finna\AjaxHandler\GetRequestGroupPickupLocations' =>
                         'VuFind\AjaxHandler\AbstractIlsAndUserActionFactory',
                     'Finna\AjaxHandler\GetSearchResults' => 'VuFind\AjaxHandler\GetSearchResultsFactory',
@@ -593,6 +598,7 @@ $config = [
                     'VuFind\AjaxHandler\GetACSuggestions' => 'Finna\AjaxHandler\GetACSuggestions',
                     'VuFind\AjaxHandler\GetItemStatuses' => 'Finna\AjaxHandler\GetItemStatuses',
                     'VuFind\AjaxHandler\GetRequestGroupPickupLocations' => 'Finna\AjaxHandler\GetRequestGroupPickupLocations',
+                    \VuFind\AjaxHandler\GetRecordVersions::class => \Finna\AjaxHandler\GetRecordVersions::class,
                     'VuFind\AjaxHandler\GetSearchResults' => 'Finna\AjaxHandler\GetSearchResults',
                     'VuFind\AjaxHandler\SystemStatus' => 'Finna\AjaxHandler\SystemStatus',
                 ],

@@ -157,8 +157,8 @@
   --#{$prefix}nav-link-padding-y: #{$nav-link-padding-y};
 
   .nav {
-    $nav-scrollable-link-active-color: $primary !default;
-    $nav-scrollable-link-active-border-color: $primary !default;
+    $nav-scrollable-link-active-color: $nav-tabs-link-active-color !default;
+    $nav-scrollable-link-active-border-color: $nav-tabs-link-active-border-color !default;
     --#{$prefix}nav-scrollable-border-width: #{$nav-tabs-border-width};
     --#{$prefix}nav-scrollable-border-color: #{$nav-tabs-border-color};
     --#{$prefix}nav-scrollable-link-active-color: #{$nav-scrollable-link-active-color};

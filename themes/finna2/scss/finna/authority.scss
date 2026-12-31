@@ -28,6 +28,10 @@ $iconFontSize: 1.3em !default;
     .title-container {
       display: flex;
       flex-wrap: wrap;
+      align-items: baseline;
+      .date-info {
+        margin-left: 0.5rem;
+      }
     }
   }
   .authority-record-info .authority-record-summary-container {

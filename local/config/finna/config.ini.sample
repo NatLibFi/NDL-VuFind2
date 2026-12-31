@@ -1989,3 +1989,7 @@ externalViewers[] = "Universal Viewer|https://uv-v4.netlify.app/#?manifest={mani
 ; RecordController IIIFManifest action. Use "*" for general use, or site URL
 ; to restrict to local
 ;manifestCORS[] = "*"
+
+[Search]
+; Minimum age of session in seconds before a search can be performed. By default the check is disabled.
+;sessionMinimumAge = 10
