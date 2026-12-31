@@ -2347,8 +2347,6 @@ class SolrEad3 extends SolrEad
     /**
      * Get labels for linked audio files.
      *
-     * @param array $urlDetails linked urls with details
-     *
      * @return array
      */
     public function getOnlineAudioLabels(): array
