@@ -129,7 +129,16 @@ if ($img):
         <?php endif; ?>
 
         <?php $recordHelper = $this->record($this->driver); ?>
-        <?=$recordHelper->getOnlineUrls('results');?>
+        <?php if ($audioLabels = $this->driver->tryMethod('getOnlineAudioLabels')): ?>
+          <div class="available-online-links">
+            <strong class="available-online-header"><?=$this->translate('Available Online')?></strong><br>
+            <?php foreach ($audioLabels as $label): ?>
+              <span class="label label-default label-resource-type"><?=$label?></span>
+            <?php endforeach; ?>
+          </div>
+        <?php else: ?>
+          <?=$recordHelper->getOnlineUrls('results');?>
+        <?php endif; ?>
         <?=$recordHelper->getPreviews();?>
         <?=$this->render('list/list-notes.phtml')?>
         <?php /* Hierarchy tree link */ ?>

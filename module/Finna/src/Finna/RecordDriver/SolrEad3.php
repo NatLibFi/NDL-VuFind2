@@ -2345,6 +2345,37 @@ class SolrEad3 extends SolrEad
     }
 
     /**
+     * Get labels for linked audio files.
+     *
+     * @param array $urlDetails linked urls with details
+     *
+     * @return array
+     */
+    public function getOnlineAudioLabels(): array
+    {
+        $formats = ['MP3','WAV'];
+        $results = [];
+        $urls = $this->getUrls();
+        if (!empty($urls)) {
+            foreach ($urls as $index => $urlDetails) {
+                if (
+                    $urlDetails['linkType'] === 'external-link'
+                    || $urlDetails['linkType'] === 'download'
+                ) {
+                    foreach ($urlDetails as $detail) {
+                        foreach ($formats as $format) {
+                            if (str_ends_with(mb_strtoupper($detail), '.' . $format)) {
+                                $results[] = $format;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return array_unique($results);
+    }
+
+    /**
      * Helper function for returning an array of summary strings or summary items for
      * the record.
      *
