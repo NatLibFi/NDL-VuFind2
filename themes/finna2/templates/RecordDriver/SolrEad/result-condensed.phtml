@@ -46,7 +46,13 @@
       </div>
     </div>
     <div class="condensed-col-link">
-      <?=$this->record($this->driver)->getOnlineUrls('results')?>
+      <?php if ($audioLabels = $this->driver->tryMethod('getOnlineAudioLabels')): ?>
+        <?php foreach ($audioLabels as $label): ?>
+          <span class="label label-default label-resource-type"><?=$label?></span>
+        <?php endforeach; ?>
+      <?php else: ?>
+        <?=$this->record($this->driver)->getOnlineUrls('results');?>
+      <?php endif; ?>
       <?=$this->record($this->driver)->getPreviews()?>
     </div>
     <div class="condensed-col-hierarchy">
