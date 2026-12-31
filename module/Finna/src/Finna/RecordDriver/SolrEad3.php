@@ -2355,7 +2355,7 @@ class SolrEad3 extends SolrEad
         $results = [];
         $urls = $this->getUrls();
         if (!empty($urls)) {
-            foreach ($urls as $index => $urlDetails) {
+            foreach ($urls as $urlDetails) {
                 if (
                     $urlDetails['linkType'] === 'external-link'
                     || $urlDetails['linkType'] === 'download'
